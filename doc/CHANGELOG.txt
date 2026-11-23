@@ -34,6 +34,11 @@ Changelog:
 	- Improve TNEF handling
 	- Improve error handling for runWithErrorAsException
 	- Improve error handling Google OAuth Provider
+	- Rule system: Fix rule api accounting for project specific options
+	- Rule system: Add project enabled check for act_issue_project
+	- Rule system: Add category enabled check for act_issue_category
+	- Rule system: Add user enabled checks for act_issue_reporter, act_issuenote_reporter, act_issue_handler, act_issue_monitor
+	- Rule system: Fix issue with cond_email_to
 
 Nov 2026 - EmailReporting-0.15.0
 	- Rule system: Add action for update project

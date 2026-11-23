@@ -97,6 +97,7 @@ class ERP_rule_api extends ERP_ErrorHandling
 			// Restore original user
 			$t_original_user_username = user_get_field( $t_original_user_id, 'username' );
 			$t_authattemptresult = auth_attempt_script_login( $t_original_user_username );
+			ERP_set_temporary_overwrite( 'project_override', NULL );
 		}
 	}
 
@@ -106,6 +107,8 @@ class ERP_rule_api extends ERP_ErrorHandling
 	 */
 	private function process_rule( array $p_rule ): bool
 	{
+		$this->_perform_actions = FALSE;
+
 		if ( $p_rule[ 'enabled' ] == OFF )
 		{
 			if ( $this->_mail_debug == ON )
@@ -142,6 +145,8 @@ class ERP_rule_api extends ERP_ErrorHandling
 				return( FALSE );
 			}
 		}
+
+		ERP_set_temporary_overwrite( 'project_override', (int) bug_get_field( $this->p_bug_id, 'project_id' ) );
 
 		$t_conditions_check = $this->check_conditions( $p_rule[ 'conditions' ], $p_rule[ 'exceptions' ] );
 
@@ -442,13 +447,15 @@ class ERP_rule_api extends ERP_ErrorHandling
 		{
 			if ( (int) bug_get_field( $this->p_bug_id, 'project_id' ) !== $p_actions[ 'act_issue_project' ] )
 			{
-				if ( project_exists( $p_actions[ 'act_issue_project' ] ) )
+				if ( project_exists( $p_actions[ 'act_issue_project' ] ) && project_enabled( $p_actions[ 'act_issue_project' ] ) )
 				{
 					bug_move( $this->p_bug_id, $p_actions[ 'act_issue_project' ] );
+
+					ERP_set_temporary_overwrite( 'project_override', $p_actions[ 'act_issue_project' ] );
 				}
 				else
 				{
-					$this->setError( 'Project missing: ' . $p_actions[ 'act_issue_project' ] );
+					$this->setError( 'Project missing or disabled: ' . $p_actions[ 'act_issue_project' ] );
 				}
 			}
 		}
@@ -460,7 +467,21 @@ class ERP_rule_api extends ERP_ErrorHandling
 			{
 				if ( category_exists( $p_actions[ 'act_issue_category' ] ) )
 				{
-					bug_set_field( $this->p_bug_id, 'category_id', $p_actions[ 'act_issue_category' ] );
+					$t_category_enabled = TRUE;
+
+					if ( function_exists( 'category_is_enabled' ) )
+					{
+						$t_category_enabled = category_is_enabled( $p_actions[ 'act_issue_category' ] );
+						if ( $t_category_enabled == CATEGORY_STATUS_DISABLED )
+						{
+							$this->setError( 'Category is disabled: ' . $p_actions[ 'act_issue_category' ] );
+						}
+					}
+
+					if ( $t_category_enabled )
+					{
+						bug_set_field( $this->p_bug_id, 'category_id', $p_actions[ 'act_issue_category' ] );
+					}
 				}
 				else
 				{
@@ -568,7 +589,7 @@ class ERP_rule_api extends ERP_ErrorHandling
 		{
 			if ( !bug_is_user_reporter( $this->p_bug_id, $p_actions[ 'act_issue_reporter' ] ) )
 			{
-				if ( user_exists( $p_actions[ 'act_issue_reporter' ] ) )
+				if ( user_exists( $p_actions[ 'act_issue_reporter' ] ) && user_is_enabled( $p_actions[ 'act_issue_reporter' ] ) )
 				{
 					$t_report_bug_threshold = config_get( 'report_bug_threshold', NULL, $p_actions[ 'act_issue_reporter' ], bug_get_field( $this->p_bug_id, 'project_id' ) );
 					if ( access_has_bug_level( $t_report_bug_threshold, $this->p_bug_id, $p_actions[ 'act_issue_reporter' ] ) )
@@ -582,7 +603,7 @@ class ERP_rule_api extends ERP_ErrorHandling
 				}
 				else
 				{
-					$this->setError( 'Reporter user missing: ' . $p_actions[ 'act_issue_reporter' ] );
+					$this->setError( 'Reporter user missing or disabled: ' . $p_actions[ 'act_issue_reporter' ] );
 				}
 			}
 		}
@@ -594,7 +615,7 @@ class ERP_rule_api extends ERP_ErrorHandling
 
 			if ( !$t_is_user_reporter )
 			{
-				if ( user_exists( $p_actions[ 'act_issuenote_reporter' ] ) )
+				if ( user_exists( $p_actions[ 'act_issuenote_reporter' ] ) && user_is_enabled( $p_actions[ 'act_issuenote_reporter' ] ) )
 				{
 					$t_threshold = ( ( $this->p_event === 'EVENT_BUGNOTE_ADD' ) ? 'add_bugnote_threshold' : 'report_bug_threshold' );
 					$t_report_threshold = config_get( $t_threshold, NULL, $p_actions[ 'act_issuenote_reporter' ], bug_get_field( $this->p_bug_id, 'project_id' ) );
@@ -617,7 +638,7 @@ class ERP_rule_api extends ERP_ErrorHandling
 				}
 				else
 				{
-					$this->setError( 'Reporter user missing: ' . $p_actions[ 'act_issuenote_reporter' ] );
+					$this->setError( 'Reporter user missing or disabled: ' . $p_actions[ 'act_issuenote_reporter' ] );
 				}
 			}
 		}
@@ -627,7 +648,7 @@ class ERP_rule_api extends ERP_ErrorHandling
 		{
 			if ( !bug_is_user_handler( $this->p_bug_id, $p_actions[ 'act_issue_handler' ] ) )
 			{
-				if ( user_exists( $p_actions[ 'act_issue_handler' ] ) )
+				if ( user_exists( $p_actions[ 'act_issue_handler' ] ) && user_is_enabled( $p_actions[ 'act_issue_handler' ] ) )
 				{
 					$t_handle_bug_threshold = config_get( 'handle_bug_threshold', NULL, $p_actions[ 'act_issue_handler' ], bug_get_field( $this->p_bug_id, 'project_id' ) );
 					if ( access_has_bug_level( $t_handle_bug_threshold, $this->p_bug_id, $p_actions[ 'act_issue_handler' ] ) )
@@ -641,7 +662,7 @@ class ERP_rule_api extends ERP_ErrorHandling
 				}
 				else
 				{
-					$this->setError( 'Handler user missing: ' . $p_actions[ 'act_issue_handler' ] );
+					$this->setError( 'Handler user missing or disabled: ' . $p_actions[ 'act_issue_handler' ] );
 				}
 			}
 		}
@@ -651,7 +672,7 @@ class ERP_rule_api extends ERP_ErrorHandling
 		{
 			foreach ( $p_actions[ 'act_issue_monitor' ] AS $t_monitor_id )
 			{
-				if ( user_exists( $t_monitor_id ) )
+				if ( user_exists( $t_monitor_id ) && user_is_enabled( $t_monitor_id ) )
 				{
 					$t_monitor_bug_threshold = config_get( 'monitor_bug_threshold', NULL, $t_monitor_id, bug_get_field( $this->p_bug_id, 'project_id' ) );
 					if ( access_has_bug_level( $t_monitor_bug_threshold, $this->p_bug_id, $t_monitor_id ) )
@@ -665,7 +686,7 @@ class ERP_rule_api extends ERP_ErrorHandling
 				}
 				else
 				{
-					$this->setError( 'Monitor user missing: ' . $t_monitor_id );
+					$this->setError( 'Monitor user missing or disabled: ' . $t_monitor_id );
 				}
 			}
 		}
@@ -824,7 +845,7 @@ class ERP_rule_api extends ERP_ErrorHandling
 	 * Get the current to field of the email being processed by ERP
 	 *
 	 */
-	private function get_current_to_emailaddress(): ?string
+	private function get_current_to_emailaddress(): ?array
 	{
 		$t_to_emailaddress = NULL;
 
