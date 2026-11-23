@@ -31,6 +31,7 @@ Changelog:
 	- Rule system: Fix possible undefined variable for duedate action
 	- Improve messsage id handling
 	- Improve index updates for ERP_update_check
+	- Improve TNEF handling
 
 Nov 2026 - EmailReporting-0.15.0
 	- Rule system: Add action for update project

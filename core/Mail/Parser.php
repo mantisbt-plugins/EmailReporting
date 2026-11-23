@@ -741,8 +741,15 @@ class ERP_Mail_Parser
 			}
 			unset( $TNEFattachment );
 
-			while ( $TNEFfile = array_shift( $TNEFfiles ) )
+			while ( !empty( $TNEFfiles ) )
 			{
+				$TNEFfile = array_shift( $TNEFfiles );
+
+				if ( empty( $TNEFfile ) )
+				{
+					continue;
+				}
+
 				list( $ctype_primary, $ctype_secondary ) = array_pad( explode( '/', $TNEFfile->type, 2 ), 2, '' );
 
 				$part = new class{
@@ -798,7 +805,7 @@ class ERP_Mail_Parser
 				$p[ 'name' ] = $this->process_header_encoding( $p[ 'name' ] );
 			}
 
-			if ( $this->_parse_tnef && strtolower( $p[ 'name' ] ) === 'winmail.dat' )
+			if ( $this->_parse_tnef && isset( $p[ 'name' ] ) && strtolower( $p[ 'name' ] ) === 'winmail.dat' )
 			{
 				if ( $p_alternative_name === NULL )
 				{
