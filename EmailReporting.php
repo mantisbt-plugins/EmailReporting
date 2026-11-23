@@ -713,9 +713,12 @@ class EmailReportingPlugin extends MantisPlugin
 					{
 						if ( isset( $t_array[ $t_index ] ) )
 						{
-							$t_old_value = base64_decode( $t_array[ $t_index ] );
-							$t_new_value = ERP_encrypt_string( $t_old_value );
-							$t_mailboxes[ $t_key ][ $t_index . '_v2' ] = $t_new_value;
+							if ( !isset( $t_array[ $t_index . '_v2' ] ) )
+							{
+								$t_old_value = base64_decode( $t_array[ $t_index ] );
+								$t_new_value = ERP_encrypt_string( $t_old_value );
+								$t_mailboxes[ $t_key ][ $t_index . '_v2' ] = $t_new_value;
+							}
 							unset( $t_mailboxes[ $t_key ][ $t_index ] );
 						}
 					}
@@ -741,7 +744,10 @@ class EmailReportingPlugin extends MantisPlugin
 		{
 			if ( isset( $t_array[ $t_old_index ] ) )
 			{
-				$t_array[ $t_new_index ] = $t_array[ $t_old_index ];
+				if ( !isset( $t_array[ $t_new_index ] ) )
+				{
+					$t_array[ $t_new_index ] = $t_array[ $t_old_index ];
+				}
 				unset( $t_array[ $t_old_index ] );
 			}
 		}
