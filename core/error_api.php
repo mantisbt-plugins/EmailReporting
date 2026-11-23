@@ -101,6 +101,11 @@ abstract class ERP_ErrorHandling
 		set_error_handler(
 			static function ( $severity, $message, $file, $line )
 			{
+				if ( !( error_reporting() & $severity ) )
+				{
+					return( FALSE );
+				}
+
 				throw new \ErrorException( $message, 0, $severity, $file, $line );
 			},
 			E_ALL
