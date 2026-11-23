@@ -39,6 +39,13 @@ Changelog:
 	- Rule system: Add category enabled check for act_issue_category
 	- Rule system: Add user enabled checks for act_issue_reporter, act_issuenote_reporter, act_issue_handler, act_issue_monitor
 	- Rule system: Fix issue with cond_email_to
+	- Fix issue with calculating _max_file_size for attachments
+	- Add check whether project name is blank after normalization (IMAP)
+	- Improve attachment handling mail api
+	- Fix possible issue with separating name and extension for attachment filenames
+	- Add user enabled check before adding monitors
+	- Add _mail_respect_permissions check before adding monitors
+	- Fix possible issue with byte formatting for displaying memory usage (debug mode)
 
 Nov 2026 - EmailReporting-0.15.0
 	- Rule system: Add action for update project

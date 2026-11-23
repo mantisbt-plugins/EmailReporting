@@ -160,7 +160,7 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 		$this->_use_ldap_email                       = config_get( 'use_ldap_email' );
 		$this->_plugin_mime_types                    = config_get( 'plugin_mime_types' );
 
-		$this->_max_file_size                        = (int) min( ini_get_number( 'upload_max_filesize' ), ini_get_number( 'post_max_size' ), config_get( 'max_file_size' ) );
+		$this->_max_file_size                        = (int) min( ini_get_number( 'upload_max_filesize' ), ( ini_get_number( 'post_max_size' ) ?: ini_get_number( 'upload_max_filesize' ) ), config_get( 'max_file_size' ) );
 
 		if ( !$this->_test_only && $this->_mail_debug )
 		{
@@ -552,6 +552,12 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 				}
 
 				$t_project_name = $this->cleanup_project_name( $t_project[ 'name' ] );
+
+				if ( is_blank( $t_project_name ) )
+				{
+					$this->custom_error( 'Project name cannot be converted to a valid IMAP folder name: "' . $t_project[ 'name' ] . '"' );
+					return( FALSE );
+				}
 
 				$t_foldername = $this->_mailbox[ 'imap_basefolder' ] . ( ( $this->_mailbox[ 'imap_createfolderstructure' ] ) ? '/' . $t_project_name : '' );
 
@@ -1294,8 +1300,15 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 					$t_rejected_files = NULL;
 					$t_file_info = array();
 
-					while ( $t_part = array_shift( $p_email[ 'X-Mantis-Parts' ] ) )
+					while ( !empty( $p_email[ 'X-Mantis-Parts' ] ) )
 					{
+						$t_part = array_shift( $p_email[ 'X-Mantis-Parts' ] );
+
+						if ( empty( $t_part ) )
+						{
+							continue;
+						}
+
 						$t_file_result = $this->add_file( $t_bug_id, $t_part, $t_bugnote_id );
 
 						if ( is_string( $t_file_result ) )
@@ -1494,13 +1507,20 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 		{
 			$t_extension = substr( $t_part_name, $t_dot_index, strlen( $t_part_name ) - $t_dot_index );
 			$t_file_name = substr( $t_part_name, 0, $t_dot_index );
+
+			if ( strlen( $t_extension ) > 10 )
+			{
+				$t_extension = '';
+				$t_file_name = $t_part_name;
+			}
 		}
 
 		// check max length filename. Shorten if necessary. Leave room for file number.
 		$t_max_length = ( ( defined( 'DB_FIELD_SIZE_FILENAME' ) ) ? DB_FIELD_SIZE_FILENAME : 250 ) - 5;
-		if ( strlen( $t_file_name ) > ( $t_max_length - strlen( $t_extension ) ) )
+		$t_available_name_length = max( 0, $t_max_length - strlen( $t_extension ) );
+		if ( strlen( $t_file_name ) > $t_available_name_length )
 		{
-			$t_file_name = substr( $t_file_name, 0, ( $t_max_length - strlen( $t_extension ) ) );
+			$t_file_name = substr( $t_file_name, 0, $t_available_name_length );
 		}
 
 		while ( !file_is_name_unique( $t_file_name . $t_opt_name . $t_extension, $p_bug_id ) )
@@ -2193,14 +2213,17 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 			{
 				$t_user_id = $this->get_userid_from_email( $t_email );
 
-				if( $t_user_id !== FALSE ) 
+				if( $t_user_id !== FALSE && user_is_enabled( $t_user_id ) ) 
 				{ 
 					// Make sure that mail_reporter_id and reporter_id are not added as a monitors.
 					if( $this->_mail_reporter_id != $t_user_id && $p_email[ 'Reporter_id' ] != $t_user_id )
 					{
-						bug_monitor( $p_bug_id, $t_user_id );
+						if ( !$this->_mail_respect_permissions || access_has_bug_level( config_get( 'monitor_bug_threshold' ), $p_bug_id ) )
+						{
+							bug_monitor( $p_bug_id, $t_user_id );
 
-						$this->custom_error( 'Monitor: ' . $t_user_id . ' - ' . $t_email . ' --> Issue ID: #' . $p_bug_id, FALSE );
+							$this->custom_error( 'Monitor: ' . $t_user_id . ' - ' . $t_email . ' --> Issue ID: #' . $p_bug_id, FALSE );
+						}
 					}
 				}
 			}
@@ -2317,10 +2340,11 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 function ERP_formatbytes( $p_bytes )
 {
 	$t_units = array( ' B', ' KiB', ' MiB', ' GiB', ' TiB' );
+	$t_max_unit = count( $t_units ) - 1;
 
 	$t_bytes = $p_bytes;
 
-	for ( $i = 0; $t_bytes > 1024; $i++ )
+	for ( $i = 0; $t_bytes >= 1024 && $i < $t_max_unit; $i++ )
 	{
 		$t_bytes /= 1024;
 	}
