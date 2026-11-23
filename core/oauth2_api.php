@@ -414,14 +414,14 @@ class ERP_GoogleOAuthProvider extends ERP_OAuthProvider
 			return( FALSE );
 		}
 
-		$credentials = new Google\Auth\Credentials\ServiceAccountCredentials(
-			$this->scope,
-			$this->serviceAccountCredentials,
-			trim( $this->mailbox )
-		);
-
 		try
 		{
+			$credentials = new Google\Auth\Credentials\ServiceAccountCredentials(
+				$this->scope,
+				$this->serviceAccountCredentials,
+				trim( $this->mailbox )
+			);
+
 			$tokenResponse = $credentials->fetchAuthToken();
 		}
 		catch ( \Throwable $e )

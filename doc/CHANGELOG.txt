@@ -33,6 +33,7 @@ Changelog:
 	- Improve index updates for ERP_update_check
 	- Improve TNEF handling
 	- Improve error handling for runWithErrorAsException
+	- Improve error handling Google OAuth Provider
 
 Nov 2026 - EmailReporting-0.15.0
 	- Rule system: Add action for update project
