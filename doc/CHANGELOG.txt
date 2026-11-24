@@ -48,6 +48,10 @@ Changelog:
 	- Fix possible issue with byte formatting for displaying memory usage (debug mode)
 	- Fix issue with Horde (legacy and modern) login and selectmailbox error handling
 	- Add basic error handling to mime Parser core functions
+	- Add html code protection to form visibility changer
+	- Correct CSS color for directory_string/file_string config option
+	- Add handling in form fields for deleted projects
+	- Add handling in form fields for deleted tags
 
 Nov 2026 - EmailReporting-0.15.0
 	- Rule system: Add action for update project

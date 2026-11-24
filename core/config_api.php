@@ -268,7 +268,7 @@ function ERP_page_end( $p_page = '' )
 # 
 function ERP_output_table_open( $p_headertitle = NULL, ?array $p_data_visible_when = NULL )
 {
-	$j_data_visible_when = json_encode( $p_data_visible_when );
+	$j_data_visible_when = string_attribute( json_encode( $p_data_visible_when ) );
 ?>
 <div<?php echo ( ( $p_headertitle !== NULL ) ? ' id="' . $p_headertitle . '"' . ( ( $p_data_visible_when !== NULL ) ? ' data-visible-when=\'' . $j_data_visible_when . '\'' : NULL ) : NULL ) ?>>
 <div class="widget-box widget-color-blue2">
@@ -671,7 +671,7 @@ function ERP_output_config_option( $p_name, $p_type, $p_def_value = NULL, $p_fun
 					{
 						if ( ( $t_dirfile_type === 'directory' && is_dir( $t_dirfile ) ) || ( $t_dirfile_type === 'file' && is_file( $t_dirfile ) ) )
 						{
-							$t_result_is_dir_color = 'green postive';
+							$t_result_is_dir_color = 'green positive';
 							$t_result_is_dir_text = plugin_lang_get( $t_dirfile_type . '_exists', 'EmailReporting' );
 
 							if ( ( $t_dirfile_type === 'directory' && is_writable( $t_dirfile ) ) || ( $t_dirfile_type === 'file' && is_readable( $t_dirfile ) ) )
@@ -1236,6 +1236,16 @@ function ERP_custom_function_print_projects_option_list( $p_sel_value )
 
 	natcasesort( $t_projects_sorted );
 
+	foreach ( $t_sel_values AS $t_sel_value )
+	{
+		if ( !project_exists( $t_sel_value ) )
+		{
+			$t_error = lang_get( 'MANTIS_ERROR' );
+			echo '<option value="' . $t_sel_value . '" selected class="red negative">';
+			echo string_attribute( sprintf( $t_error[ ERROR_PROJECT_NOT_FOUND ], $t_sel_value ) ), '</option>', PHP_EOL;
+		}
+	}
+
 	foreach ( $t_projects_sorted AS $t_key => $t_project_name )
 	{
 		$t_project_id = (int) $t_all_projects[ $t_key ][ 'id' ];
@@ -1307,12 +1317,24 @@ function ERP_custom_function_print_tag_option_list( $p_sel_value )
 {
 	require_api( 'tag_api.php' );
 
+	$t_sel_values = (array) $p_sel_value;
+
 	$t_rows = tag_get_candidates_for_bug( 0 );
+
+	foreach ( $t_sel_values AS $t_sel_value )
+	{
+		if ( !tag_exists( $t_sel_value ) )
+		{
+			$t_error = lang_get( 'MANTIS_ERROR' );
+			echo '<option value="' . $t_sel_value . '" selected class="red negative">';
+			echo string_attribute( sprintf( $t_error[ ERROR_TAG_NOT_FOUND ], $t_sel_value ) ), '</option>', PHP_EOL;
+		}
+	}
 
 	foreach ( $t_rows AS $t_row )
 	{
 		echo '<option value="', $t_row[ 'id' ], '" title="', string_attribute( $t_row[ 'description' ] ), '"';
-		check_selected( (array) $p_sel_value, (int) $t_row[ 'id' ] );
+		check_selected( $t_sel_values, (int) $t_row[ 'id' ] );
 		echo '>', string_attribute( $t_row[ 'name' ] ), '</option>';
 	}
 }
