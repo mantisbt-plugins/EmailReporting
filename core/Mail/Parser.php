@@ -305,9 +305,16 @@ class ERP_Mail_Parser
 				$structure_signed = $this->decode( $structure->parts[ 'msg_body' ] );
 				unset( $structure->parts[ 'msg_body' ], $structure->parts[ 'sig_hdr' ], $structure->parts[ 'sig_body' ] );
 
+				if ( !is_object( $structure_signed ) )
+				{
+					return( FALSE );
+				}
+
 				$structure = (object) array_replace_recursive( (array) $structure, (array) $structure_signed );
 			}
 		}
+
+		return( TRUE );
 	}
 
 	public function parse()
@@ -322,11 +329,23 @@ class ERP_Mail_Parser
 		$structure = $this->decode( $this->_content );
 		$this->_content = NULL;
 
-		$this->parse_signed_content( $structure );
+		if ( !is_object( $structure ) )
+		{
+			return( FALSE );
+		}
+
+		$t_result = $this->parse_signed_content( $structure );
+
+		if ( $t_result === FALSE || !is_object( $structure ) )
+		{
+			return( FALSE );
+		}
 
 		$this->show_memory_usage( 'Start parse structure' );
 
 		$this->parseStructure( $structure );
+
+		return( TRUE );
 	}
 
 	public function from()

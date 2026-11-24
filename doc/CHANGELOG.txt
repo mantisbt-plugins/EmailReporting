@@ -47,6 +47,7 @@ Changelog:
 	- Add _mail_respect_permissions check before adding monitors
 	- Fix possible issue with byte formatting for displaying memory usage (debug mode)
 	- Fix issue with Horde (legacy and modern) login and selectmailbox error handling
+	- Add basic error handling to mime Parser core functions
 
 Nov 2026 - EmailReporting-0.15.0
 	- Rule system: Add action for update project
