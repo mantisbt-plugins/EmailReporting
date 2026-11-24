@@ -233,6 +233,7 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 		$this->_mailbox_starttime = ERP_get_timestamp();
 		
 		$this->_mailbox_id = $p_id;
+		$this->_mailbox = array();
 		if ( $p_mailbox === NULL )
 		{
 			$t_mailbox = ERP_get_mailboxes( $this->_mailbox_id, FALSE );
@@ -808,7 +809,7 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 
 		if ( empty( $p_Msg ) )
 		{
-			$this->custom_error( 'Retrieved message was empty. Either an invalid message ID was passed or there is a problem with one of the required packages' );
+			$this->custom_error( 'Retrieved message was empty. Either an invalid message ID was passed or there is a problem with one of the required packages.' );
 
 			return( FALSE );
 		}
@@ -818,6 +819,13 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 		$this->save_message_to_file( 'raw_msg', $p_Msg );
 
 		$t_email = $this->parse_content( $p_Msg );
+
+		if ( empty( $t_email ) )
+		{
+			$this->custom_error( 'Parsed email is empty. Email will be ignored.' );
+
+			return( FALSE );
+		}
 
 		$p_Msg = NULL;
 
@@ -894,7 +902,14 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 
 		$p_msg = NULL;
 
-		$t_mp->parse();
+		$t_result = $t_mp->parse();
+
+		if ( $t_result !== TRUE )
+		{
+			$this->custom_error( 'Parse retrieved email failed.' );
+
+			return( FALSE );
+		}
 
 		$t_email[ 'From_parsed' ] = $this->parse_from_field( trim( (string) $t_mp->from() ) );
 		$t_email[ 'Reporter_id' ] = $this->get_user( $t_email[ 'From_parsed' ] );
@@ -1536,14 +1551,14 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 			return( $t_part_name . ' = Unknown mci_file_add error encountered.' . "\n" );
 		}
 
-		if ( !empty( $t_body_md5 ) && $this->_mail_block_duplicate_attachments == ON )
-		{
-			$this->add_md5hash_file( $t_attachment_id, $p_bug_id, $t_body_md5, $p_bugnote_id );
-		}
-
 		if ( function_exists( 'file_link_to_bugnote' ) && $p_bugnote_id !== NULL )
 		{
 			file_link_to_bugnote( $t_attachment_id, $p_bugnote_id );
+		}
+
+		if ( !empty( $t_body_md5 ) && $this->_mail_block_duplicate_attachments == ON )
+		{
+			$this->add_md5hash_file( $t_attachment_id, $p_bug_id, $t_body_md5, $p_bugnote_id );
 		}
 
 		return( (int) $t_attachment_id );
@@ -1679,16 +1694,18 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 		if ( preg_match( '/^(?:(?P<name>.*?)<|)(?P<email>' . $this->_email_regex_simple . ')(?:>|)/u', trim( (string) $p_from_address ), $match ) )
 		{
 			$v_from_address = array(
-				'name'  => trim( (string)$match[ 'name' ], '"\' ' ),
-				'email' => trim( (string)$match[ 'email' ] ),
+				'name'  => trim( (string) $match[ 'name' ], '"\' ' ),
+				'email' => trim( (string) $match[ 'email' ] ),
 				'From'  => $p_from_address,
 			);
 		}
 		else
 		{
+			$t_email_addresses = $this->get_emailaddr_from_string( $p_from_address );
+
 			$v_from_address = array(
 				'name'  => '',
-				'email' => $p_from_address,
+				'email' => ( ( count( $t_email_addresses ) === 1 ) ? $t_email_addresses[ 0 ] : $p_from_address ),
 				'From'  => $p_from_address,
 			);
 		}
@@ -1905,7 +1922,7 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 	# Get the Bug ID from messageid
 	private function get_bug_id_from_references( $p_references )
 	{
-		if( $this->_mail_use_message_id )
+		if ( $this->_mail_use_message_id )
 		{
 			$p_references = (array) $p_references;
 
@@ -1914,7 +1931,7 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 				$query = 'SELECT issue_id FROM ' . plugin_table( 'msgids' ) . ' WHERE msg_id=' . db_param();
 				$t_bug_id = db_result( db_query( $query, array( $t_reference ), 1 ) );
 
-				if( $t_bug_id !== FALSE ) 
+				if ( $t_bug_id !== FALSE ) 
 				{
 					return( $t_bug_id );
 				}
@@ -2292,6 +2309,7 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 			$t_entry = ldap_first_entry( $t_ds, $t_sr );
 			if( $t_entry === FALSE ) {
 				ldap_log_error( $t_ds );
+				ldap_free_result( $t_sr );
 				ldap_unbind( $t_ds );
 				log_event( LOG_LDAP, 'No matches found.' );
 				$g_cache_ldap_data[$p_email_address] = FALSE;
@@ -2315,6 +2333,7 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 			# Make sure LDAP data is available and the requested field exists
 			if( !$t_data || !isset( $t_data[$t_ldap_uid_field] ) ) {
 				ldap_log_error( $t_ds );
+				ldap_free_result( $t_sr );
 				ldap_unbind( $t_ds );
 				$g_cache_ldap_data[$p_email_address] = NULL;
 				return NULL;
@@ -2325,6 +2344,7 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 
 			# Unbind
 			log_event( LOG_LDAP, 'Unbinding from LDAP server' );
+			ldap_free_result( $t_sr );
 			ldap_unbind( $t_ds );
 
 			return $t_data[$t_ldap_uid_field];

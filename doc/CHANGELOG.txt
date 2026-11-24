@@ -52,6 +52,9 @@ Changelog:
 	- Correct CSS color for directory_string/file_string config option
 	- Add handling in form fields for deleted projects
 	- Add handling in form fields for deleted tags
+	- Free LDAP results once they are no longer needed
+	- Improvements to fallback situation in parse_from_field
+	- Minor improvement to add_file processing order
 
 Nov 2026 - EmailReporting-0.15.0
 	- Rule system: Add action for update project
