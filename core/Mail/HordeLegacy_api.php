@@ -314,9 +314,14 @@ class ERP_IMAP_Transport extends ERP_Transport
 
 			$this->_mailserver->login();
 
-			$this->selectMailbox( 'INBOX' );
-
 			$this->_connected = TRUE;
+
+			$t_selectresult = $this->selectMailbox( 'INBOX' );
+
+			if ( $t_selectresult === FALSE )
+			{
+				return( FALSE );
+			}
 		}
 		catch ( \Throwable $t_exception )
 		{

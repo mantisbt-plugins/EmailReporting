@@ -46,6 +46,7 @@ Changelog:
 	- Add user enabled check before adding monitors
 	- Add _mail_respect_permissions check before adding monitors
 	- Fix possible issue with byte formatting for displaying memory usage (debug mode)
+	- Fix issue with Horde (legacy and modern) login and selectmailbox error handling
 
 Nov 2026 - EmailReporting-0.15.0
 	- Rule system: Add action for update project
