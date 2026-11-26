@@ -585,7 +585,7 @@ function ERP_output_config_option( $p_name, $p_type, $p_def_value = NULL, $p_fun
 		case 'radio_buttons':
 ?>
 <tr>
-	<td class="center" colspan="3" class="width-100">
+	<td class="center width-100" colspan="3">
 <?php
 
 			if ( function_exists( $t_function_name ) )
@@ -870,7 +870,7 @@ function ERP_custom_function_print_custom_fields_options( $p_name, $p_input_name
 
 ?>
 <tr>
-	<td class="category" class="width-50">
+	<td class="category width-50">
 <?php
 		ERP_print_documentation_link( $p_name );
 		echo ': ' . string_display( lang_get_defaulted( $t_def[ 'name' ] ) );
@@ -1033,7 +1033,7 @@ function ERP_custom_function_print_duedate_option( $p_name, $p_input_name, $p_se
 	}
 ?>
 <tr>
-	<td class="category" class="width-50">
+	<td class="category width-50">
 <?php
 	ERP_print_documentation_link( $p_name );
 ?>
