@@ -140,7 +140,8 @@ elseif ( $f_rule_action === 'describe' && $f_select_rule >= 0 )
 						{
 							$t_cfs .= '<br />CF ID: ' . $t_cf_id . ' - ' . string_html_specialchars( $t_cf_value );
 
-							if ( !custom_field_validate( $t_cf_id, $t_cf_value ) )
+							$t_cf_exists = custom_field_exists( $t_cf_id );
+							if ( !$t_cf_exists || ( $t_cf_exists && !custom_field_validate( $t_cf_id, $t_cf_value ) ) )
 							{
 								$t_cfs .= ' <b style=\'color:red;\'>(INVALID VALUE)</b>';
 							}
