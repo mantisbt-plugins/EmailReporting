@@ -617,7 +617,10 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 
 					if ( $t_isDeleted === FALSE && $t_mail_api->hasError() )
 					{
-						$this->custom_error( $t_mail_api->getError(), TRUE, 'Check email deleted flag' );
+						while ( $t_mail_api->hasError() )
+						{
+							$this->custom_error( $t_mail_api->getError(), TRUE, 'Check email deleted flag' );
+						}
 
 						// Should we stop processing if the flag cannot be verified or process the email?
 						// Let's ignore the email and hope the check works on the next run
@@ -1333,7 +1336,7 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 						elseif ( is_int( $t_file_result ) )
 						{
 							$t_file_info[] = array(
-								'name' => $t_part[ 'name' ],
+								'name' => ( ( isset( $t_part[ 'name' ] ) ) ? $t_part[ 'name' ] : '' ),
 								'size' => strlen( $t_part[ 'body' ] ),
 								'id'   => $t_file_result,
 							);
@@ -1441,6 +1444,7 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 	#
 	# Passed by reference to minimise memory usage when
 	# handling large amounts of mailbox data.
+	# Passed by reference also needed to update the 'name' index
 	private function add_file( $p_bug_id, &$p_part, $p_bugnote_id = NULL )
 	{
 		# Handle the file upload
@@ -1457,6 +1461,9 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 			}
 
 			$t_part_name = md5( microtime() ) . '.' . $t_ext;
+
+			// Update name for caller function usage.
+			$p_part[ 'name' ] = $t_part_name;
 		}
 
 		if ( !file_type_check( $t_part_name ) )
@@ -2028,7 +2035,12 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 			if ( is_dir( $this->_mail_debug_directory ) && is_writeable( $this->_mail_debug_directory ) )
 			{
 				$t_file_name = $this->_mail_debug_directory . '/' . $message_type . '_' . time() . '_' . md5( microtime() );
-				file_put_contents( $t_file_name, ( ( is_array( $p_msg ) ) ? var_export( $p_msg, TRUE ) : $p_msg ) );
+				$t_result = file_put_contents( $t_file_name, ( ( is_array( $p_msg ) ) ? var_export( $p_msg, TRUE ) : $p_msg ) );
+
+				if ( $t_result === FALSE )
+				{
+					$this->custom_error( 'Failed to save debug message to file: ' . $t_file_name, FALSE );
+				}
 			}
 			else
 			{
