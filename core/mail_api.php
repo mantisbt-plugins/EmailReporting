@@ -139,6 +139,8 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 		$this->_mail_use_message_id                  = plugin_config_get( 'mail_use_message_id' );
 		$this->_mail_use_reporter                    = plugin_config_get( 'mail_use_reporter' );
 
+		// add_attachments only affects whether attachments will be available from emails for further processing.
+		// So allow_file_upload is required to be enabled globally.
 		$this->_mp_options[ 'add_attachments' ]      = config_get( 'allow_file_upload' );
 		$this->_mp_options[ 'debug' ]                = $this->_mail_debug;
 		$this->_mp_options[ 'show_mem_usage' ]       = $this->_mail_debug_show_memory_usage;
@@ -153,14 +155,10 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 			plugin_pop_current();
 		}
 
-		$this->_allow_file_upload                    = config_get( 'allow_file_upload' );
-		$this->_file_upload_method                   = config_get( 'file_upload_method' );
-		$this->_email_separator1                     = config_get( 'email_separator1' );
 		$this->_login_method                         = config_get( 'login_method' );
 		$this->_use_ldap_email                       = config_get( 'use_ldap_email' );
-		$this->_plugin_mime_types                    = config_get( 'plugin_mime_types' );
 
-		$this->_max_file_size                        = (int) min( ini_get_number( 'upload_max_filesize' ), ( ini_get_number( 'post_max_size' ) ?: ini_get_number( 'upload_max_filesize' ) ), config_get( 'max_file_size' ) );
+		$this->get_mantisbt_options();
 
 		if ( !$this->_test_only && $this->_mail_debug )
 		{
@@ -201,6 +199,18 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 	}
 
 	# --------------------
+	# Populate values for MantisBT options
+	private function get_mantisbt_options()
+	{
+		$this->_allow_file_upload                    = config_get( 'allow_file_upload' );
+		$this->_file_upload_method                   = config_get( 'file_upload_method' );
+		$this->_email_separator1                     = config_get( 'email_separator1' );
+		$this->_plugin_mime_types                    = config_get( 'plugin_mime_types' );
+
+		$this->_max_file_size                        = (int) min( ini_get_number( 'upload_max_filesize' ), ( ini_get_number( 'post_max_size' ) ?: ini_get_number( 'upload_max_filesize' ) ), config_get( 'max_file_size' ) );
+	}	
+
+	# --------------------
 	# Return the current mailbox being processed
 	public function get_current_mailbox_id()
 	{
@@ -231,7 +241,7 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 	)
 	{
 		$this->_mailbox_starttime = ERP_get_timestamp();
-		
+
 		$this->_mailbox_id = $p_id;
 		$this->_mailbox = array();
 		if ( $p_mailbox === NULL )
@@ -262,6 +272,10 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 			$this->custom_error( 'Mailbox disabled' );
 			return( FALSE );
 		}
+
+		ERP_set_temporary_overwrite( 'project_override', $this->_mailbox[ 'project_id' ] );
+
+		$this->get_mantisbt_options();
 
 		// Check whether EmailReporting supports the mailbox type. The check is based on available default ports
 		if ( !isset( $this->_default_ports[ $this->_mailbox[ 'mailbox_type' ] ] ) )
@@ -1099,6 +1113,8 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 			$t_project_id = bug_get_field( $t_bug_id, 'project_id' );
 			ERP_set_temporary_overwrite( 'project_override', $t_project_id );
 
+			$this->get_mantisbt_options();
+
 			$t_description = $p_email[ 'X-Mantis-Body' ];
 
 			$t_description = $this->identify_mantisbt_replies( $t_description );
@@ -1160,6 +1176,8 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 		{
 			$t_project_id = ( ( $p_overwrite_project_id === FALSE ) ? $this->_mailbox[ 'project_id' ] : $p_overwrite_project_id );
 			ERP_set_temporary_overwrite( 'project_override', $t_project_id );
+
+			$this->get_mantisbt_options();
 
 			# Check issue permissions
 			if ( !$this->_mail_respect_permissions || access_has_project_level( config_get('report_bug_threshold' ) ) )
@@ -1548,6 +1566,12 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 		while ( !file_is_name_unique( $t_file_name . $t_opt_name . $t_extension, $p_bug_id ) )
 		{
 			$t_file_number++;
+
+			if ( $t_file_number > 9999 )
+			{
+				return( $t_part_name . ' = maximum number of duplicate filenames exceeded' . "\n" );
+			}
+
 			$t_opt_name = '-' . $t_file_number;
 		}
 
