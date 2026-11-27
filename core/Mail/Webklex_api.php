@@ -164,7 +164,7 @@ class ERP_IMAP_Transport extends ERP_Transport
 			$this->runWithErrorAsException( 'connect', $this->_mailserver ); // $this->_mailserver->connect()
 
 			$t_connectresult = $this->_mailserver->isConnected();
-	
+
 			if ( $t_connectresult )
 			{
 				$t_foldername = $this->_mailserver->getConfig()->get( 'options.common_folders.root' );
@@ -175,6 +175,11 @@ class ERP_IMAP_Transport extends ERP_Transport
 				{
 					return( FALSE );
 				}
+			}
+			else
+			{
+				$this->setError( 'Unknown connection state error.' );
+				return( FALSE );
 			}
 		}
 		catch ( \Throwable $t_exception )

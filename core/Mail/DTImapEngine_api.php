@@ -175,6 +175,11 @@ class ERP_IMAP_Transport extends ERP_Transport
 					return( FALSE );
 				}
 			}
+			else
+			{
+				$this->setError( 'Unknown connection state error.' );
+				return( FALSE );
+			}
 		}
 		catch ( \Throwable $t_exception )
 		{
