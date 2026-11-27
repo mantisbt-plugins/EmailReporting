@@ -654,6 +654,7 @@ class ERP_Mail_Parser
 		}
 	
 		$i = 0;
+		$i_fallback = 1;
 
 		if ( $attachment === TRUE && $p_attached_email_subject === NULL && !empty( $parts[ $i ]->headers[ 'subject' ] ) )
 		{
@@ -683,6 +684,7 @@ class ERP_Mail_Parser
 						( $parts[ $i ]->ctype_secondary === 'html' && !$this->_process_markdown ) )
 					{
 						$i++;
+						$i_fallback--;
 					}
 
 					$t_stop_part = TRUE;
@@ -702,6 +704,17 @@ class ERP_Mail_Parser
 				}
 
 				$t_result = $this->setBody( $parts[ $i ]->body, $parts[ $i ]->ctype_primary, $parts[ $i ]->ctype_secondary, $t_body_charset );
+
+				if ( $t_result === NULL )
+				{
+					$t_body_charset = '';
+					if ( isset( $parts[ $i_fallback ]->ctype_parameters[ 'charset' ] ) )
+					{
+						$t_body_charset = $parts[ $i_fallback ]->ctype_parameters[ 'charset' ];
+					}
+
+					$t_result = $this->setBody( $parts[ $i_fallback ]->body, $parts[ $i_fallback ]->ctype_primary, $parts[ $i_fallback ]->ctype_secondary, $t_body_charset );
+				}
 
 				if ( $t_result === FALSE )
 				{
