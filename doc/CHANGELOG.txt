@@ -61,6 +61,8 @@ Changelog:
 	- Fix name check for attachments
 	- Check success for saving complete email to file (debug)
 	- Add connection discrepancy check Webklex and DTImapEngine
+	- Improve error handling OAuth api
+	- Improve token expiry handling OAuth api
 
 Nov 2026 - EmailReporting-0.15.0
 	- Rule system: Add action for update project

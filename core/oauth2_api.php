@@ -46,8 +46,17 @@ abstract class ERP_OAuthProvider extends ERP_ErrorHandling
 			return( FALSE );
 		}
 
+		$t_expires_in = (int) ( $tokenResponse[ 'expires_in' ] ?? 3599 );
+
+		// 360 because it allows atleast a lifetime of 300 seconds
+		if ( $t_expires_in < 360 )
+		{
+			$this->setError( 'OAuth access token validity is too short: ' . $t_expires_in . ' seconds. Minimum required is 360 seconds.' );
+			return( FALSE );
+		}
+
 		$this->cachedAccessToken = $tokenResponse[ 'access_token' ];
-		$this->cachedAccessTokenExpiresAt = time() + (int)( $tokenResponse[ 'expires_in' ] ?? 3599 );
+		$this->cachedAccessTokenExpiresAt = time() + $t_expires_in;
 
 		return( $this->cachedAccessToken );
 	}
@@ -171,7 +180,7 @@ class ERP_Microsoft365OAuthProvider extends ERP_OAuthProvider
 				],
 			]);
 		}
-		catch ( GuzzleHttp\Exception\GuzzleException $e )
+		catch ( \GuzzleHttp\Exception\GuzzleException $e )
 		{
 			$errorDetails = $e->getMessage();
 
@@ -195,7 +204,7 @@ class ERP_Microsoft365OAuthProvider extends ERP_OAuthProvider
 			return( FALSE );
 		}
 
-		$body = (string)$response->getBody();
+		$body = (string) $response->getBody();
 		$data = json_decode( $body, TRUE );
 
 		if ( !is_array( $data ) )
@@ -248,13 +257,23 @@ class ERP_Microsoft365OAuthProvider extends ERP_OAuthProvider
 			),
 		];
 
-		return( Firebase\JWT\JWT::encode(
-			$payload,
-			$certificateData[ 'privateKeyPem' ],
-			'PS256',
-			NULL,
-			$headers
-		) );
+		try
+		{
+			$t_jwt_encode = \Firebase\JWT\JWT::encode(
+				$payload,
+				$certificateData[ 'privateKeyPem' ],
+				'PS256',
+				NULL,
+				$headers
+			);
+		}
+		catch ( \Throwable $e )
+		{
+			$this->setError( 'Failed to create Microsoft client assertion: ' . $e->getMessage() . ' ERRORCODE: ' . (int) $e->getCode() );
+			return( FALSE );
+		}
+
+		return( $t_jwt_encode );
 	}
 
 	# --------------------
