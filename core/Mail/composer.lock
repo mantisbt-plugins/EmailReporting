@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6843b7571f57830d22728c3d09d6d910",
+    "content-hash": "b45179f4d7f68c16d61ef75f3fe5b1ef",
     "packages": [
         {
             "name": "carbonphp/carbon-doctrine-types",
@@ -82,16 +82,16 @@
         },
         {
             "name": "directorytree/imapengine",
-            "version": "v1.25.9",
+            "version": "v1.27.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/DirectoryTree/ImapEngine.git",
-                "reference": "19618d414c096e509342aab4f5114e83db0c21a9"
+                "reference": "58f7a459c6098ec2d809c4bd828e06b648098ffb"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/DirectoryTree/ImapEngine/zipball/19618d414c096e509342aab4f5114e83db0c21a9",
-                "reference": "19618d414c096e509342aab4f5114e83db0c21a9",
+                "url": "https://api.github.com/repos/DirectoryTree/ImapEngine/zipball/58f7a459c6098ec2d809c4bd828e06b648098ffb",
+                "reference": "58f7a459c6098ec2d809c4bd828e06b648098ffb",
                 "shasum": ""
             },
             "require": {
@@ -132,7 +132,7 @@
             ],
             "support": {
                 "issues": "https://github.com/DirectoryTree/ImapEngine/issues",
-                "source": "https://github.com/DirectoryTree/ImapEngine/tree/v1.25.9"
+                "source": "https://github.com/DirectoryTree/ImapEngine/tree/v1.27.0"
             },
             "funding": [
                 {
@@ -140,7 +140,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-04T21:29:36+00:00"
+            "time": "2026-11-25T17:09:52+00:00"
         },
         {
             "name": "doctrine/inflector",
@@ -309,26 +309,26 @@
         },
         {
             "name": "egulias/email-validator",
-            "version": "4.0.4",
+            "version": "4.0.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/egulias/EmailValidator.git",
-                "reference": "d42c8731f0624ad6bdc8d3e5e9a4524f68801cfa"
+                "reference": "9bef884e12278a7b89b64adbfb9379c021d3c102"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/egulias/EmailValidator/zipball/d42c8731f0624ad6bdc8d3e5e9a4524f68801cfa",
-                "reference": "d42c8731f0624ad6bdc8d3e5e9a4524f68801cfa",
+                "url": "https://api.github.com/repos/egulias/EmailValidator/zipball/9bef884e12278a7b89b64adbfb9379c021d3c102",
+                "reference": "9bef884e12278a7b89b64adbfb9379c021d3c102",
                 "shasum": ""
             },
             "require": {
-                "doctrine/lexer": "^2.0 || ^3.0",
+                "doctrine/lexer": "^3.0.3",
                 "php": ">=8.1",
-                "symfony/polyfill-intl-idn": "^1.26"
+                "symfony/polyfill-intl-idn": "^1.43"
             },
             "require-dev": {
-                "phpunit/phpunit": "^10.2",
-                "vimeo/psalm": "^5.12"
+                "phpunit/phpunit": "^10.5.67",
+                "vimeo/psalm": "^5.26.1"
             },
             "suggest": {
                 "ext-intl": "PHP Internationalization Libraries are required to use the SpoofChecking validation"
@@ -364,7 +364,7 @@
             ],
             "support": {
                 "issues": "https://github.com/egulias/EmailValidator/issues",
-                "source": "https://github.com/egulias/EmailValidator/tree/4.0.4"
+                "source": "https://github.com/egulias/EmailValidator/tree/4.0.5"
             },
             "funding": [
                 {
@@ -372,7 +372,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2025-03-06T22:45:56+00:00"
+            "time": "2026-11-22T16:52:20+00:00"
         },
         {
             "name": "fig/event-dispatcher-util",
@@ -437,22 +437,23 @@
         },
         {
             "name": "guzzlehttp/psr7",
-            "version": "3.2.0",
+            "version": "3.6.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/psr7.git",
-                "reference": "cdc139396207a5eba10c242d241fb014cb098390"
+                "reference": "1fa0f8319c046b7dec80030460254283d851388e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/psr7/zipball/cdc139396207a5eba10c242d241fb014cb098390",
-                "reference": "cdc139396207a5eba10c242d241fb014cb098390",
+                "url": "https://api.github.com/repos/guzzle/psr7/zipball/1fa0f8319c046b7dec80030460254283d851388e",
+                "reference": "1fa0f8319c046b7dec80030460254283d851388e",
                 "shasum": ""
             },
             "require": {
                 "php": "^7.4 || ^8.0",
                 "psr/http-factory": "^1.1",
                 "psr/http-message": "^2.0",
+                "symfony/deprecation-contracts": "^2.5 || ^3.0",
                 "symfony/polyfill-php80": "^1.25",
                 "symfony/polyfill-php82": "^1.27"
             },
@@ -468,6 +469,7 @@
                 "phpunit/phpunit": "^9.6.34"
             },
             "suggest": {
+                "ext-intl": "Convert internationalized hosts with Idna",
                 "laminas/laminas-httphandlerrunner": "Emit PSR-7 responses"
             },
             "type": "library",
@@ -536,7 +538,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/psr7/issues",
-                "source": "https://github.com/guzzle/psr7/tree/3.2.0"
+                "source": "https://github.com/guzzle/psr7/tree/3.6.0"
             },
             "funding": [
                 {
@@ -552,7 +554,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-17T23:57:19+00:00"
+            "time": "2026-11-22T00:00:35+00:00"
         },
         {
             "name": "horde/crypt_blowfish",
@@ -684,16 +686,16 @@
         },
         {
             "name": "horde/exception",
-            "version": "v3.0.1",
+            "version": "v3.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/horde/Exception.git",
-                "reference": "c938223ee32741eac8cfa7b95e1cb441f50e0bbf"
+                "reference": "421a0351c79d20447446ff38d42f1d18d286b13c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/horde/Exception/zipball/c938223ee32741eac8cfa7b95e1cb441f50e0bbf",
-                "reference": "c938223ee32741eac8cfa7b95e1cb441f50e0bbf",
+                "url": "https://api.github.com/repos/horde/Exception/zipball/421a0351c79d20447446ff38d42f1d18d286b13c",
+                "reference": "421a0351c79d20447446ff38d42f1d18d286b13c",
                 "shasum": ""
             },
             "require": {
@@ -749,22 +751,22 @@
                 "spl"
             ],
             "support": {
-                "source": "https://github.com/horde/Exception/tree/v3.0.1"
+                "source": "https://github.com/horde/Exception/tree/v3.1.0"
             },
-            "time": "2026-06-25T00:00:00+00:00"
+            "time": "2026-11-13T00:00:00+00:00"
         },
         {
             "name": "horde/horde-installer-plugin",
-            "version": "v3.6.0",
+            "version": "v3.6.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/horde/horde-installer-plugin.git",
-                "reference": "f7444dc11ce7431bb3ec1f1cc5ee663029fdc02a"
+                "reference": "f3006397e77b1199b577f8c8987604f3c006cd8e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/horde/horde-installer-plugin/zipball/f7444dc11ce7431bb3ec1f1cc5ee663029fdc02a",
-                "reference": "f7444dc11ce7431bb3ec1f1cc5ee663029fdc02a",
+                "url": "https://api.github.com/repos/horde/horde-installer-plugin/zipball/f3006397e77b1199b577f8c8987604f3c006cd8e",
+                "reference": "f3006397e77b1199b577f8c8987604f3c006cd8e",
                 "shasum": ""
             },
             "require": {
@@ -807,9 +809,9 @@
             ],
             "support": {
                 "issues": "https://github.com/horde/horde-installer-plugin/issues",
-                "source": "https://github.com/horde/horde-installer-plugin/tree/v3.6.0"
+                "source": "https://github.com/horde/horde-installer-plugin/tree/v3.6.1"
             },
-            "time": "2026-04-15T00:00:00+00:00"
+            "time": "2026-11-13T00:00:00+00:00"
         },
         {
             "name": "horde/idna",
@@ -859,16 +861,16 @@
         },
         {
             "name": "horde/imap_client",
-            "version": "v3.3.2",
+            "version": "v3.3.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/horde/Imap_Client.git",
-                "reference": "5dbdad9116b6a9f722c197671ee5390df240f5f7"
+                "reference": "671f62c79386de3f0252bacc135fb0c70261e0e7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/horde/Imap_Client/zipball/5dbdad9116b6a9f722c197671ee5390df240f5f7",
-                "reference": "5dbdad9116b6a9f722c197671ee5390df240f5f7",
+                "url": "https://api.github.com/repos/horde/Imap_Client/zipball/671f62c79386de3f0252bacc135fb0c70261e0e7",
+                "reference": "671f62c79386de3f0252bacc135fb0c70261e0e7",
                 "shasum": ""
             },
             "require": {
@@ -946,9 +948,9 @@
             ],
             "support": {
                 "issues": "https://github.com/horde/Imap_Client/issues",
-                "source": "https://github.com/horde/Imap_Client/tree/v3.3.2"
+                "source": "https://github.com/horde/Imap_Client/tree/v3.3.3"
             },
-            "time": "2026-11-05T00:00:00+00:00"
+            "time": "2026-11-13T00:00:00+00:00"
         },
         {
             "name": "horde/mail",
@@ -2909,16 +2911,16 @@
         },
         {
             "name": "symfony/http-foundation",
-            "version": "v6.4.50",
+            "version": "v6.4.51",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/http-foundation.git",
-                "reference": "f0cd207e06ba547c9ad4ee4bdf04729984d39045"
+                "reference": "5425eb83392d3badcaff9d17b8497d64769ea8ad"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/http-foundation/zipball/f0cd207e06ba547c9ad4ee4bdf04729984d39045",
-                "reference": "f0cd207e06ba547c9ad4ee4bdf04729984d39045",
+                "url": "https://api.github.com/repos/symfony/http-foundation/zipball/5425eb83392d3badcaff9d17b8497d64769ea8ad",
+                "reference": "5425eb83392d3badcaff9d17b8497d64769ea8ad",
                 "shasum": ""
             },
             "require": {
@@ -2966,7 +2968,7 @@
             "description": "Defines an object-oriented layer for the HTTP specification",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/http-foundation/tree/v6.4.50"
+                "source": "https://github.com/symfony/http-foundation/tree/v6.4.51"
             },
             "funding": [
                 {
@@ -2986,20 +2988,20 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-04T08:16:31+00:00"
+            "time": "2026-11-24T18:01:43+00:00"
         },
         {
             "name": "symfony/mime",
-            "version": "v6.4.49",
+            "version": "v6.4.51",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/mime.git",
-                "reference": "371f182b3174ef1b6d33b641f1295e7f88292557"
+                "reference": "77b3235122131da0acec515e3cf28816b142739b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/mime/zipball/371f182b3174ef1b6d33b641f1295e7f88292557",
-                "reference": "371f182b3174ef1b6d33b641f1295e7f88292557",
+                "url": "https://api.github.com/repos/symfony/mime/zipball/77b3235122131da0acec515e3cf28816b142739b",
+                "reference": "77b3235122131da0acec515e3cf28816b142739b",
                 "shasum": ""
             },
             "require": {
@@ -3055,7 +3057,7 @@
                 "mime-type"
             ],
             "support": {
-                "source": "https://github.com/symfony/mime/tree/v6.4.49"
+                "source": "https://github.com/symfony/mime/tree/v6.4.51"
             },
             "funding": [
                 {
@@ -3075,7 +3077,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-28T17:57:40+00:00"
+            "time": "2026-11-23T08:14:24+00:00"
         },
         {
             "name": "symfony/polyfill-iconv",
@@ -3664,16 +3666,16 @@
         },
         {
             "name": "symfony/translation",
-            "version": "v6.4.50",
+            "version": "v6.4.51",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/translation.git",
-                "reference": "6a2ba8838bb815b90fe09f4487da9896d7128862"
+                "reference": "34f8f958f2935bae97477bdbeb819777d0f6cc8a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/translation/zipball/6a2ba8838bb815b90fe09f4487da9896d7128862",
-                "reference": "6a2ba8838bb815b90fe09f4487da9896d7128862",
+                "url": "https://api.github.com/repos/symfony/translation/zipball/34f8f958f2935bae97477bdbeb819777d0f6cc8a",
+                "reference": "34f8f958f2935bae97477bdbeb819777d0f6cc8a",
                 "shasum": ""
             },
             "require": {
@@ -3739,7 +3741,7 @@
             "description": "Provides tools to internationalize your application",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/translation/tree/v6.4.50"
+                "source": "https://github.com/symfony/translation/tree/v6.4.51"
             },
             "funding": [
                 {
@@ -3759,7 +3761,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-01T19:42:58+00:00"
+            "time": "2026-11-23T09:10:55+00:00"
         },
         {
             "name": "symfony/translation-contracts",
@@ -3919,16 +3921,16 @@
         },
         {
             "name": "webklex/php-imap",
-            "version": "6.2.0",
+            "version": "dev-master",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Webklex/php-imap.git",
-                "reference": "6b8ef85d621bbbaf52741b00cca8e9237e2b2e05"
+                "reference": "5656386a3597dacf93f8887d2016ed3cea2adbb7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Webklex/php-imap/zipball/6b8ef85d621bbbaf52741b00cca8e9237e2b2e05",
-                "reference": "6b8ef85d621bbbaf52741b00cca8e9237e2b2e05",
+                "url": "https://api.github.com/repos/Webklex/php-imap/zipball/5656386a3597dacf93f8887d2016ed3cea2adbb7",
+                "reference": "5656386a3597dacf93f8887d2016ed3cea2adbb7",
                 "shasum": ""
             },
             "require": {
@@ -3951,6 +3953,7 @@
                 "symfony/mime": "Recomended for better extension support",
                 "symfony/var-dumper": "Usefull tool for debugging"
             },
+            "default-branch": true,
             "type": "library",
             "extra": {
                 "branch-alias": {
@@ -3984,7 +3987,7 @@
             ],
             "support": {
                 "issues": "https://github.com/Webklex/php-imap/issues",
-                "source": "https://github.com/Webklex/php-imap/tree/6.2.0"
+                "source": "https://github.com/Webklex/php-imap/tree/master"
             },
             "funding": [
                 {
@@ -3996,7 +3999,7 @@
                     "type": "ko_fi"
                 }
             ],
-            "time": "2025-04-25T06:02:37+00:00"
+            "time": "2025-05-07T16:27:06+00:00"
         },
         {
             "name": "zbateson/mail-mime-parser",
@@ -4360,7 +4363,9 @@
     "packages-dev": [],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {},
+    "stability-flags": {
+        "webklex/php-imap": 20
+    },
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
