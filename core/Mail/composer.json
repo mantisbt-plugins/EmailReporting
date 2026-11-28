@@ -5,7 +5,7 @@
     "require": {
         "php": "^8.1",
         "horde/imap_client": "^3.1",
-        "webklex/php-imap": "^6.2",
+        "webklex/php-imap": "dev-master",
         "zetacomponents/mail": "^1.10",
         "directorytree/imapengine": "^1.25",
         "zbateson/mail-mime-parser": "^3.0|^4.0"
