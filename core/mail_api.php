@@ -570,7 +570,7 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 
 				if ( is_blank( $t_project_name ) )
 				{
-					$this->custom_error( 'Project name cannot be converted to a valid IMAP folder name: "' . $t_project[ 'name' ] . '"' );
+					$this->custom_error( 'Project name cannot be converted to a valid IMAP folder name: ' . $t_project[ 'id' ] . ' - "' . $t_project[ 'name' ] . '"' );
 					return( FALSE );
 				}
 

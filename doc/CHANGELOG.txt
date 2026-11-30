@@ -75,6 +75,7 @@ Changelog:
 	- Add error if STARTTLS is used for POP3 connections
 	- Escape error output before display in test and complete test
 	- Improved signed email parsing
+	- Show project id when project name conversion fails for IMAP
 
 Nov 2026 - EmailReporting-0.15.0
 	- Rule system: Add action for update project
