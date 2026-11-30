@@ -298,7 +298,11 @@ class ERP_Mail_Parser
 	}
 
 	# Passed by reference required for reassigning $structure
-	# @TODO signature verification
+	#
+	# @TODO Support cryptographic verification of multipart/signed messages.
+	# S/MIME (application/pkcs7-signature) requires PKCS#7/CMS verification,
+	# while OpenPGP/MIME (application/pgp-signature) requires separate handling.
+	# Verification must use the original, unmodified MIME representation.
 	private function parse_signed_content( &$structure )
 	{
 		if ( is_object( $structure ) )
