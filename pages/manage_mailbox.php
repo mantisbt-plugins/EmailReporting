@@ -27,7 +27,7 @@ $f_select_mailbox = ( ( gpc_isset( 'select_mailbox' ) ) ? gpc_get_int( 'select_m
 $t_mailbox = ERP_get_default_mailbox();
 unset( $t_mailbox[ 'enabled' ] );
 
-if ( $f_mailbox_action !== 'add' )
+if ( $f_mailbox_action !== 'add' && is_int( $f_select_mailbox ) )
 {
 	if ( isset( $t_mailboxes[ $f_select_mailbox ] ) )
 	{

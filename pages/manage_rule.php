@@ -96,7 +96,7 @@ $t_rule = array(
 	'exceptions' => array(),
 );
 
-if ( $f_rule_action !== 'add' )
+if ( $f_rule_action !== 'add' && is_int( $f_select_rule ) )
 {
 	if ( isset( $t_rules[ $f_select_rule ] ) )
 	{
