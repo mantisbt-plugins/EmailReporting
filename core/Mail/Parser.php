@@ -298,6 +298,7 @@ class ERP_Mail_Parser
 	}
 
 	# Passed by reference required for reassigning $structure
+	# @TODO signature verification
 	private function parse_signed_content( &$structure )
 	{
 		if ( is_object( $structure ) )
@@ -312,7 +313,16 @@ class ERP_Mail_Parser
 					return( FALSE );
 				}
 
-				$structure = (object) array_replace_recursive( (array) $structure, (array) $structure_signed );
+				$t_outer = (array) $structure;
+				$t_inner = (array) $structure_signed;
+				$t_inner_headers = array_intersect_key(
+					( $t_inner[ 'headers' ] ?? array() ),
+					array_flip( array( 'content-type', 'content-transfer-encoding', 'content-disposition', 'content-description' ) )
+				);
+				unset( $t_inner[ 'headers' ] );
+				$t_merged = array_replace_recursive( $t_outer, $t_inner ); // body, parts, ctype_*
+				$t_merged[ 'headers' ] = array_replace( ( $t_outer[ 'headers' ] ?? array() ), $t_inner_headers );
+				$structure = (object) $t_merged;
 			}
 		}
 
