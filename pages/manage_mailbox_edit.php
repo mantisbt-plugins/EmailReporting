@@ -2,6 +2,8 @@
 auth_reauthenticate( );
 access_ensure_global_level( config_get( 'manage_plugin_threshold' ) );
 
+form_security_validate( 'plugin_erp_mailbox_edit' );
+
 plugin_require_api( 'core/config_api.php' );
 
 $f_mailbox_action = gpc_get_string( 'mailbox_action' );
@@ -185,6 +187,8 @@ if( plugin_config_get( 'mailboxes' ) !== $t_mailboxes && ( $f_mailbox_action ===
 {
 	plugin_config_set( 'mailboxes', $t_mailboxes );
 }
+
+form_security_purge( 'plugin_erp_maibox_edit' );
 
 if ( !isset( $t_no_redirect ) )
 {

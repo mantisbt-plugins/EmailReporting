@@ -2,6 +2,8 @@
 auth_reauthenticate( );
 access_ensure_global_level( config_get( 'manage_plugin_threshold' ) );
 
+form_security_validate( 'plugin_erp_rule_edit' );
+
 plugin_require_api( 'core/config_api.php' );
 require_api( 'custom_field_api.php' );
 
@@ -173,6 +175,8 @@ if( plugin_config_get( 'rules' ) !== $t_rules && ( $f_rule_action === 'add' || $
 {
 	plugin_config_set( 'rules', $t_rules );
 }
+
+form_security_purge( 'plugin_erp_rule_edit' );
 
 if ( !isset( $t_no_redirect ) )
 {

@@ -2,6 +2,8 @@
 auth_reauthenticate( );
 access_ensure_global_level( config_get( 'manage_plugin_threshold' ) );
 
+form_security_validate( 'plugin_erp_config_edit' );
+
 plugin_require_api( 'core/config_api.php' );
 
 $f_gpc = array(
@@ -96,6 +98,8 @@ else
 
 	ERP_page_end( __FILE__ );
 }
+
+form_security_purge( 'plugin_erp_config_edit' );
 
 if ( !isset( $t_notsuccesfull ) )
 {

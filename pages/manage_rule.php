@@ -2,6 +2,11 @@
 auth_reauthenticate( );
 access_ensure_global_level( config_get( 'manage_plugin_threshold' ) );
 
+if ( gpc_isset( 'rule_action' ) || gpc_isset( 'select_rule' ) )
+{
+	form_security_validate( 'plugin_erp_rule_select' );
+}
+
 plugin_require_api( 'core/config_api.php' );
 
 require_api( 'custom_field_api.php' );
@@ -39,7 +44,7 @@ ERP_output_note_close();
 ?>
 
 <form action="<?php echo plugin_page( $t_this_page . '_edit' )?>" method="post">
-
+<?php echo form_security_field( 'plugin_erp_rule_edit' ) ?>
 <?php
 
 # check whether rule user exists
@@ -171,7 +176,7 @@ ERP_output_table_close( $f_rule_action . '_action' );
 <div class="space-10"></div>
 
 <form action="<?php echo plugin_page( $t_this_page )?>" method="post">
-
+<?php echo form_security_field( 'plugin_erp_rule_select' ) ?>
 <?php
 
 ERP_output_table_open( 'rules' );
@@ -184,5 +189,7 @@ ERP_output_table_close( 'select_rule' );
 </form>
 
 <?php
+form_security_purge( 'plugin_erp_rule_select' );
+
 ERP_page_end( __FILE__ );
 ?>

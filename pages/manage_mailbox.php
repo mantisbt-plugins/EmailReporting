@@ -2,6 +2,11 @@
 auth_reauthenticate( );
 access_ensure_global_level( config_get( 'manage_plugin_threshold' ) );
 
+if ( gpc_isset( 'mailbox_action' ) || gpc_isset( 'select_mailbox' ) )
+{
+	form_security_validate( 'plugin_erp_mailbox_select' );
+}
+
 plugin_require_api( 'core/config_api.php' );
 
 $t_this_page = 'manage_mailbox';
@@ -10,6 +15,7 @@ ERP_page_begin( $t_this_page );
 ?>
 
 <form action="<?php echo plugin_page( $t_this_page . '_edit' )?>" method="post">
+<?php echo form_security_field( 'plugin_erp_mailbox_edit' ) ?>
 <?php
 
 $t_mailboxes = ERP_get_mailboxes();
@@ -135,6 +141,7 @@ echo '<script src="' . plugin_file( 'emailreporting.js' ) .	'"></script>';
 <div class="space-10"></div>
 
 <form action="<?php echo plugin_page( $t_this_page )?>" method="post">
+<?php echo form_security_field( 'plugin_erp_mailbox_select' ) ?>
 <?php
 
 ERP_output_table_open( 'mailboxes' );
@@ -146,5 +153,7 @@ ERP_output_table_close( 'select_mailbox' );
 </form>
 
 <?php
+form_security_purge( 'plugin_erp_mailbox_select' );
+
 ERP_page_end( __FILE__ );
 ?>

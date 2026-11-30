@@ -65,7 +65,8 @@ Changelog:
 	- Improve token expiry handling OAuth api
 	- Improve mime body handling (text vs html)
 	- Improve getting MantisBT project specific config options
-	- Add max attempts generating a unique filename incase of duplicate filename 
+	- Add max attempts generating a unique filename incase of duplicate filename
+	- Add form security validation
 
 Nov 2026 - EmailReporting-0.15.0
 	- Rule system: Add action for update project

@@ -89,6 +89,7 @@ ERP_output_note_close();
 ?>
 
 <form action="<?php echo plugin_page( $t_this_page . '_edit' )?>" method="post">
+<?php echo form_security_field( 'plugin_erp_config_edit' ) ?>
 <?php
 
 ERP_output_table_open( 'security_options' );
