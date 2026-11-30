@@ -71,6 +71,7 @@ Changelog:
 	- Correct undefined variable for event trigger EVENT_REPORT_BUG
 	- Add check whether mailbox/rule has been selected
 	- Slight improvement to fallback charset handling
+	- Add fix for duplicate headers
 
 Nov 2026 - EmailReporting-0.15.0
 	- Rule system: Add action for update project
