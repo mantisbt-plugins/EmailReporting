@@ -33,7 +33,7 @@ abstract class ERP_ErrorHandling
 	# Return the first error in _error
 	public function getError(): ?string
 	{
-		return( array_shift( string_html_specialchars( $this->_error ) ) );
+		return( array_shift( $this->_error ) );
 	}
 
 	# --------------------
