@@ -166,7 +166,7 @@ elseif ( ( $f_mailbox_action === 'test' || $f_mailbox_action === 'complete_test'
 
 	while ( $GLOBALS[ $t_mailbox_api_index ]->hasError() )
 	{
-		$t_message .= '<br />' . nl2br( $GLOBALS[ $t_mailbox_api_index ]->getError() ) . '<br />';
+		$t_message .= '<br />' . nl2br( string_html_specialchars( $GLOBALS[ $t_mailbox_api_index ]->getError() ) ) . '<br />';
 	}
 
 	if ( ( $t_is_error ) )
