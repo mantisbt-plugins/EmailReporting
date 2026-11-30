@@ -1419,7 +1419,7 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 		{
 			event_signal( 'EVENT_BUGNOTE_ADD', array( $t_bug_id, $t_bugnote_id, ( ( isset( $t_file_info ) ) ? $t_file_info : array() ) ) );
 		}
-		else
+		elseif ( isset( $t_bug_data ) )
 		{
 			event_signal( 'EVENT_REPORT_BUG', array( $t_bug_data, $t_bug_id ) );
 		}

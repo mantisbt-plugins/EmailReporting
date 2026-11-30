@@ -68,6 +68,7 @@ Changelog:
 	- Add max attempts generating a unique filename incase of duplicate filename
 	- Add form security validation
 	- Add security check to mantisbt url fix
+	- Correct undefined variable for event trigger EVENT_REPORT_BUG
 
 Nov 2026 - EmailReporting-0.15.0
 	- Rule system: Add action for update project
