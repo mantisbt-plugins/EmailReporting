@@ -29,6 +29,7 @@ class ERP_Mail_Parser
 	private $_parts = array();
 	private $_ctype = array();
 	private $_is_auto_reply = FALSE;
+	private $_signature = array( 'status' => 'none', 'signers' => array() );
 
 	private $_mb_list_encodings = array();
 
@@ -297,11 +298,12 @@ class ERP_Mail_Parser
 		return( $structure );
 	}
 
+	# --------------------
 	# Passed by reference required for reassigning $structure
 	#
 	# @TODO Support cryptographic verification of multipart/signed messages.
-	# S/MIME (application/pkcs7-signature) requires PKCS#7/CMS verification,
-	# while OpenPGP/MIME (application/pgp-signature) requires separate handling.
+	# S/MIME (application/pkcs7-signature) requires PKCS#7/CMS verification, -> Implemented
+	# OpenPGP/MIME (application/pgp-signature) requires separate handling. -> Not implemented
 	# Verification must use the original, unmodified MIME representation.
 	private function parse_signed_content( &$structure )
 	{
@@ -333,6 +335,88 @@ class ERP_Mail_Parser
 		return( TRUE );
 	}
 
+	# --------------------
+	# Verify the signature of a top-level multipart/signed S/MIME message
+	# Currently does not affect actual processing
+	# status: none, unsupported, unverified, invalid (tampered), untrusted (integrity OK, chain not trusted), valid
+	#
+	# Passed by reference required for reassigning $structure
+	private function verify_signature( $p_structure, &$p_raw )
+	{
+		$v_result = array( 'status' => 'none', 'signers' => array() );
+
+		if ( !is_object( $p_structure ) || 'multipart' !== strtolower( (string) $p_structure->ctype_primary ) || 'signed' !== strtolower( (string) $p_structure->ctype_secondary ) )
+		{
+			return( $v_result );
+		}
+
+		$t_protocol = strtolower( (string) ( $p_structure->ctype_parameters[ 'protocol' ] ?? '' ) );
+
+		if ( !in_array( $t_protocol, array( 'application/pkcs7-signature', 'application/x-pkcs7-signature' ), TRUE ) || !function_exists( 'openssl_pkcs7_verify' ) )
+		{
+			$v_result[ 'status' ] = 'unsupported'; // e.g. PGP
+			return( $v_result );
+		}
+
+		$t_message_file = tempnam( sys_get_temp_dir(), 'erp_smime_' );
+		$t_signers_file = tempnam( sys_get_temp_dir(), 'erp_smime_' );
+
+		if ( $t_message_file === FALSE || $t_signers_file === FALSE )
+		{
+			$v_result[ 'status' ] = 'unverified';
+			return( $v_result );
+		}
+
+		try
+		{
+			file_put_contents( $t_message_file, $p_raw );
+
+			// Integrity first (no trust chain), then the full chain check
+			$t_integrity = openssl_pkcs7_verify( $t_message_file, PKCS7_NOVERIFY, $t_signers_file );
+
+			if ( $t_integrity === TRUE )
+			{
+				$v_result[ 'status' ] = ( ( openssl_pkcs7_verify( $t_message_file, 0 ) === TRUE ) ? 'valid' : 'untrusted' );
+
+				preg_match_all( '/-----BEGIN CERTIFICATE-----.+?-----END CERTIFICATE-----/s', (string) file_get_contents( $t_signers_file ), $t_pems );
+
+				foreach ( $t_pems[ 0 ] AS $t_pem )
+				{
+					$t_cert = openssl_x509_parse( $t_pem );
+
+					if ( $t_cert !== FALSE )
+					{
+						if ( isset( $t_cert[ 'subject' ][ 'emailAddress' ] ) )
+						{
+							$v_result[ 'signers' ][] = strtolower( (string) $t_cert[ 'subject' ][ 'emailAddress' ] );
+						}
+
+						foreach ( explode( ',', (string) ( $t_cert[ 'extensions' ][ 'subjectAltName' ] ?? '' ) ) AS $t_san )
+						{
+							if ( stripos( trim( $t_san ), 'email:' ) === 0 )
+							{
+								$v_result[ 'signers' ][] = strtolower( trim( substr( trim( $t_san ), 6 ) ) );
+							}
+						}
+					}
+				}
+
+				$v_result[ 'signers' ] = array_values( array_unique( $v_result[ 'signers' ] ) );
+			}
+			else
+			{
+				$v_result[ 'status' ] = ( ( $t_integrity === FALSE ) ? 'invalid' : 'unverified' );
+			}
+		}
+		finally
+		{
+			@unlink( $t_message_file );
+			@unlink( $t_signers_file );
+		}
+
+		return( $v_result );
+	}
+
 	public function parse()
 	{
 		if ( empty( $this->_content ) )
@@ -343,6 +427,7 @@ class ERP_Mail_Parser
 		$this->show_memory_usage( 'Start parse' );
 
 		$structure = $this->decode( $this->_content );
+		$this->_signature = $this->verify_signature( $structure, $this->_content );
 		$this->_content = NULL;
 
 		if ( !is_object( $structure ) )
@@ -417,6 +502,11 @@ class ERP_Mail_Parser
 	public function is_auto_reply()
 	{
 		return( $this->_is_auto_reply );
+	}
+
+	public function signature()
+	{
+		return( $this->_signature );
 	}
 
 	private function parseStructure( $structure )
