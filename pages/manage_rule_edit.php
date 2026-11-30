@@ -158,6 +158,10 @@ elseif ( $f_rule_action === 'describe' && $f_select_rule >= 0 )
 						$t_value = string_html_specialchars( implode( ', ', $t_value ) );
 					}
 				}
+				else
+				{
+					$t_value = string_html_specialchars( $t_value );
+				}
 
 				$t_message .= plugin_lang_get( $t_key ) . ': ' . $t_value . '<br />';
 			}
