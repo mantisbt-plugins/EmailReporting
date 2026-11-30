@@ -171,6 +171,8 @@ class ERP_Mail_Parser
 				else
 				{
 					echo "\n" . 'Message: Charset not supported: ' . $charset . "\n";
+					// Destroying any invalid bytes that could cause issues
+					$encode = mb_convert_encoding( $encode, 'UTF-8', 'UTF-8' );
 					$t_encode = FALSE;
 				}
 
