@@ -1078,6 +1078,11 @@ function ERP_custom_function_print_encryption_option_list( $p_sel_value )
 
 		foreach ( $t_supported_encryptions AS $t_key => $t_encryption )
 		{
+			if ( $t_encryption === 'STARTTLS' )
+			{
+				echo '<optgroup label="' . 'IMAP' . '">';
+			}
+
 			echo '<option';
 			check_selected( (string) $p_sel_value, $t_encryption );
 			if ( $t_key === 'NOT FOUND' )

@@ -30,6 +30,12 @@ abstract class ERP_Transport extends ERP_ErrorHandling
 	# Connect to a mailbox
 	public function connect( string $p_hostname, int $p_port, string|FALSE $p_encryption = FALSE ): bool
 	{
+		if ( $p_encryption === 'STARTTLS' && get_class( $this ) === 'ERP_POP3_Transport' )
+		{
+			$this->setError( 'STARTTLS is not supported for POP3.' );
+			return( FALSE );
+		}
+
 		$this->_hostname = $p_hostname;
 		$this->_port = $p_port;
 		$this->_options->ssl = (bool) ( $p_encryption !== FALSE && $p_encryption !== 'None' );

@@ -149,6 +149,12 @@ class ERP_POP3_Transport extends ERP_Transport
 			return( FALSE );
 		}
 
+		if ( $p_encryption === 'STARTTLS' && get_class( $this ) === 'ERP_POP3_Transport' )
+		{
+			$this->setError( 'STARTTLS is not supported for POP3.' );
+			return( FALSE );
+		}
+
 		$t_connectresult = $this->_mailserver->connect( $t_hostname, $p_port, $this->getStreamContextOptions() );
 
 		$t_additionalstring = ( ( $p_encryption !== FALSE && $p_encryption !== 'None' && $this->_ssl_cert_verify ) ? "\n" . 'This could possibly be because SSL certificate verification failed.' : '' );
