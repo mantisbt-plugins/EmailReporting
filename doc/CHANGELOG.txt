@@ -73,6 +73,7 @@ Changelog:
 	- Slight improvement to fallback charset handling
 	- Add fix for duplicate headers
 	- Add error if STARTTLS is used for POP3 connections
+	- Errors returned from Error api are escaped and should not contain HTML
 
 Nov 2026 - EmailReporting-0.15.0
 	- Rule system: Add action for update project
