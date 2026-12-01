@@ -79,6 +79,9 @@ Changelog:
 	- Add S/MIME signature verification (Experimental and does not affect actual processing)
 	- Improve from field parsing
 	- Add check whether mailbox or rule exists before editing it
+	- Rule system: Optimize initial checks
+	- Rule system: Push errors to MantisBT log (previously only happened when ERP debug mode was on)
+	- Rule system: Improve wildcard matching
 
 Nov 2026 - EmailReporting-0.15.0
 	- Rule system: Add action for update project

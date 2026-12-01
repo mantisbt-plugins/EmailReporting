@@ -57,6 +57,30 @@ class ERP_rule_api extends ERP_ErrorHandling
 				$this->setError( 'Rule system user not found or not enabled' );
 			}
 
+			if ( !bug_exists( $this->p_bug_id ) )
+			{
+				$this->setError( 'Bug does not exist' );
+			}
+
+			if ( bug_is_readonly( $this->p_bug_id ) )
+			{
+				$this->setError( 'Bug is readonly' );
+			}
+
+			if ( $this->p_bugnote_id !== NULL )
+			{
+				if ( !bugnote_exists( $this->p_bugnote_id ) )
+				{
+					$this->setError( 'Bugnote does not exist' );
+				}
+
+				// Bugnote by the ERP Rule system user should be ignored
+				if ( (int) bugnote_get_field( $this->p_bugnote_id, 'reporter_id' ) === plugin_config_get( 'rule_user_id' ) )
+				{
+					$this->setError( 'Bugnote by the ERP Rule system user ignored' );
+				}
+			}
+
 			if ( $this->hasError() )
 			{
 				while ( $this->hasError() )
@@ -77,19 +101,14 @@ class ERP_rule_api extends ERP_ErrorHandling
 			{
 				$t_result = $this->process_rule( $t_rule );
 
-				if ( $this->_mail_debug == ON )
+				while ( $this->hasError() )
 				{
-					while ( $this->hasError() )
-					{
-						$t_error = (
-							'Rule: ' . $t_rule[ 'description' ] . "\n" .
-							'Message: ' . $this->getError()
-						);
-						plugin_log_event( $t_error );
-					}
+					$t_error = (
+						'Rule: ' . $t_rule[ 'description' ] . "\n" .
+						'Message: ' . $this->getError()
+					);
+					plugin_log_event( $t_error );
 				}
-
-				$this->clearError();
 			}
 		}
 		finally
@@ -116,34 +135,6 @@ class ERP_rule_api extends ERP_ErrorHandling
 				$this->setError( 'Rule disabled' );
 			}
 			return( FALSE );
-		}
-
-		if ( !bug_exists( $this->p_bug_id ) )
-		{
-			$this->setError( 'Bug does not exist' );
-			return( FALSE );
-		}
-
-		if ( bug_is_readonly( $this->p_bug_id ) )
-		{
-			$this->setError( 'Bug is readonly' );
-			return( FALSE );
-		}
-
-		if ( $this->p_bugnote_id !== NULL )
-		{
-			if ( !bugnote_exists( $this->p_bugnote_id ) )
-			{
-				$this->setError( 'Bugnote does not exist' );
-				return( FALSE );
-			}
-
-			// Bugnote by the ERP Rule system user should be ignored
-			if ( (int) bugnote_get_field( $this->p_bugnote_id, 'reporter_id' ) === plugin_config_get( 'rule_user_id' ) )
-			{
-				$this->setError( 'Bugnote by the ERP Rule system user ignored' );
-				return( FALSE );
-			}
 		}
 
 		ERP_set_temporary_overwrite( 'project_override', (int) bug_get_field( $this->p_bug_id, 'project_id' ) );
@@ -870,7 +861,9 @@ class ERP_rule_api extends ERP_ErrorHandling
 	{
 		$p_haystack = (array) $p_haystack;
 
-		$t_regex = preg_quote( $p_needle, '/' );
+		$t_regex = mb_scrub( (string) $p_needle );
+		$t_regex = str_replace( '**', '*', $t_regex );
+		$t_regex = preg_quote( $t_regex, '/' );
 		$t_regex = str_replace( array( '\*', '\?' ), array( '.*', '.' ), $t_regex );
 
 		foreach ( $p_haystack AS $t_item )
@@ -878,6 +871,11 @@ class ERP_rule_api extends ERP_ErrorHandling
 			if ( preg_match( '/\A' . $t_regex . '\z/uis', (string) $t_item ) === 1 )
 			{
 				return( TRUE );
+			}
+
+			if ( preg_last_error() !== PREG_NO_ERROR )
+			{
+				$this->setError( preg_last_error_msg() );
 			}
 		}
 
