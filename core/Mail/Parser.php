@@ -159,7 +159,7 @@ class ERP_Mail_Parser
 
 			$charset = strtolower( trim( $charset ) );
 
-			if ( $this->_encoding !== $charset )
+			if ( strtolower( $this->_encoding ) !== $charset )
 			{
 				if ( isset( $this->_mb_list_encodings[ $charset ] ) )
 				{
@@ -197,6 +197,8 @@ class ERP_Mail_Parser
 				// Destroying any invalid bytes that could cause issues
 				$encode = mb_convert_encoding( $encode, $this->_encoding, $this->_encoding );
 			}
+
+			$encode = mb_scrub( (string) $encode );
 		}
 
 		return( $encode );
@@ -276,6 +278,11 @@ class ERP_Mail_Parser
 				// Destroying invalid characters and possibly valid utf8 characters incase of a fallback situation
 				$t_encode = $this->process_body_encoding( $t_encode, $this->_fallback_charset );
 			}
+		}
+
+		if ( extension_loaded( 'mbstring' ) )
+		{
+			$t_encode = mb_scrub( (string) $t_encode );
 		}
 
 		return( $t_encode );
