@@ -61,23 +61,27 @@ class ERP_rule_api extends ERP_ErrorHandling
 			{
 				$this->setError( 'Bug does not exist' );
 			}
-
-			if ( bug_is_readonly( $this->p_bug_id ) )
+			elseif ( bug_is_readonly( $this->p_bug_id ) )
 			{
 				$this->setError( 'Bug is readonly' );
 			}
-
-			if ( $this->p_bugnote_id !== NULL )
+			elseif ( $this->p_bugnote_id !== NULL )
 			{
 				if ( !bugnote_exists( $this->p_bugnote_id ) )
 				{
 					$this->setError( 'Bugnote does not exist' );
 				}
-
 				// Bugnote by the ERP Rule system user should be ignored
-				if ( (int) bugnote_get_field( $this->p_bugnote_id, 'reporter_id' ) === plugin_config_get( 'rule_user_id' ) )
+				elseif ( (int) bugnote_get_field( $this->p_bugnote_id, 'reporter_id' ) === plugin_config_get( 'rule_user_id' ) )
 				{
-					$this->setError( 'Bugnote by the ERP Rule system user ignored' );
+					if ( $this->_mail_debug == ON )
+					{
+						$this->setError( 'Bugnote by the ERP Rule system user ignored' );
+					}
+					else
+					{
+						return;
+					}
 				}
 			}
 
@@ -861,8 +865,8 @@ class ERP_rule_api extends ERP_ErrorHandling
 	{
 		$p_haystack = (array) $p_haystack;
 
-		$t_regex = mb_scrub( (string) $p_needle );
-		$t_regex = str_replace( '**', '*', $t_regex );
+		$t_regex = mb_scrub( (string) $p_needle, 'UTF-8' );
+		$t_regex = preg_replace( '/\*{2,}/', '*', $t_regex );
 		$t_regex = preg_quote( $t_regex, '/' );
 		$t_regex = str_replace( array( '\*', '\?' ), array( '.*', '.' ), $t_regex );
 
