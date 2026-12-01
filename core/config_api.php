@@ -1090,6 +1090,11 @@ function ERP_custom_function_print_encryption_option_list( $p_sel_value )
 				echo ' class="red negative"';
 			}
 			echo '>' . string_attribute( $t_encryption ) . '</option>';
+
+			if ( $t_encryption === 'STARTTLS' )
+			{
+				echo '</optgroup>';
+			}
 		}
 	}
 	else
