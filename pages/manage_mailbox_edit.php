@@ -188,7 +188,7 @@ if( plugin_config_get( 'mailboxes' ) !== $t_mailboxes && ( $f_mailbox_action ===
 	plugin_config_set( 'mailboxes', $t_mailboxes );
 }
 
-form_security_purge( 'plugin_erp_maibox_edit' );
+form_security_purge( 'plugin_erp_mailbox_edit' );
 
 if ( !isset( $t_no_redirect ) )
 {
