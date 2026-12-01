@@ -91,7 +91,7 @@ class ERP_Mail_Parser
 	{
 		if ( extension_loaded( 'mbstring' ) )
 		{
-			$this->_encoding = mb_internal_encoding();
+			$this->_encoding = strtolower( $this->_encoding );
 
 			$t_charset_list = mb_list_encodings();
 
@@ -159,7 +159,7 @@ class ERP_Mail_Parser
 
 			$charset = strtolower( trim( $charset ) );
 
-			if ( strtolower( $this->_encoding ) !== $charset )
+			if ( $this->_encoding !== $charset )
 			{
 				if ( isset( $this->_mb_list_encodings[ $charset ] ) )
 				{
@@ -181,8 +181,15 @@ class ERP_Mail_Parser
 				}
 			}
 
+			// Conversion can fail (e.g. iconv with an unknown charset) leaving the raw bytes, make sure the result is valid
+			if ( !mb_check_encoding( $encode, $this->_encoding ) )
+			{
+				// Destroying any invalid bytes that could cause issues
+				$encode = mb_scrub( (string) $encode, $this->_encoding );
+			}
+
 			# Should only do this when charset is UTF-8
-			if ( strtolower( $this->_encoding ) === $charset || ( isset( $t_encode ) && $t_encode !== FALSE ) )
+			if ( $this->_encoding === $charset || ( isset( $t_encode ) && $t_encode !== FALSE ) )
 			{
 				// Replace non-breakable space with normal space
 				$encode = str_replace( "\xC2\xA0" , ' ', $encode );
@@ -190,15 +197,6 @@ class ERP_Mail_Parser
 				// https://www.fileformat.info/info/unicode/category/Cf/index.htm
 				$encode = preg_replace( '/\p{Cf}+/u', '', $encode );
 			}
-
-			// Conversion can fail (e.g. iconv with an unknown charset) leaving the raw bytes, make sure the result is valid
-			if ( !mb_check_encoding( $encode, $this->_encoding ) )
-			{
-				// Destroying any invalid bytes that could cause issues
-				$encode = mb_convert_encoding( $encode, $this->_encoding, $this->_encoding );
-			}
-
-			$encode = mb_scrub( (string) $encode );
 		}
 
 		return( $encode );
@@ -282,7 +280,7 @@ class ERP_Mail_Parser
 
 		if ( extension_loaded( 'mbstring' ) )
 		{
-			$t_encode = mb_scrub( (string) $t_encode );
+			$t_encode = mb_scrub( (string) $t_encode, $this->_encoding );
 		}
 
 		return( $t_encode );
