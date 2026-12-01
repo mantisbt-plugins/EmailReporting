@@ -63,7 +63,14 @@ class ERP_rule_api extends ERP_ErrorHandling
 			}
 			elseif ( bug_is_readonly( $this->p_bug_id ) )
 			{
-				$this->setError( 'Bug is readonly' );
+				if ( $this->_mail_debug == ON )
+				{
+					$this->setError( 'Bug is readonly' );
+				}
+				else
+				{
+					return;
+				}
 			}
 			elseif ( $this->p_bugnote_id !== NULL )
 			{
