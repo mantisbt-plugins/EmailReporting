@@ -171,7 +171,7 @@ class ERP_Mail_Parser
 				}
 				else
 				{
-					echo "\n" . 'Message: Charset not supported: ' . $charset . "\n";
+					echo "\n" . 'Message: Charset not supported: ' . string_html_specialchars( $charset ) . "\n";
 					$t_encode = FALSE;
 				}
 
@@ -243,7 +243,7 @@ class ERP_Mail_Parser
 				}
 				else
 				{
-					echo "\n" . 'Message: Charset not supported: ' . $charset . "\n";
+					echo "\n" . 'Message: Charset not supported: ' . string_html_specialchars( $charset ) . "\n";
 					$use_fallback = TRUE;
 					break;
 				}
