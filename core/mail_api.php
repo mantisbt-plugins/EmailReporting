@@ -384,7 +384,7 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 		if ( !$this->_test_only )
 		{
 			$t_mailbox_description = 'Mailbox: ' . $this->_mailbox[ 'description' ] . "\n";
-			echo $t_mailbox_description . $t_error_text . "\n\n\n";
+			echo ( ( PHP_SAPI === 'cli' ) ? $t_mailbox_description . $t_error_text : string_html_specialchars( $t_mailbox_description . $t_error_text ) ) . "\n\n\n";
 
 			plugin_log_event( $t_mailbox_description . $t_error_text );
 		}
