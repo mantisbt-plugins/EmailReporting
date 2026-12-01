@@ -988,6 +988,15 @@ class ERP_Mail_Parser
 
 			if ( extension_loaded( 'mbstring' ) && !empty( $p[ 'name' ] ) )
 			{
+				// Based on work from matejbrodziansky
+				// An RFC 2231 name (name*=iso-8859-2''Obr%E1zek.png) or a raw 8-bit one arrives in its
+				// source charset, and PostgreSQL rejects the file name query on such bytes (0069375)
+				$t_name_charset = $part->ctype_parameters[ 'name-charset' ] ?? $part->d_parameters[ 'filename-charset' ] ?? NULL;
+				if ( $t_name_charset !== NULL )
+				{
+					$p[ 'name' ] = $this->process_body_encoding( $p[ 'name' ], $t_name_charset );
+				}
+
 				$p[ 'name' ] = $this->process_header_encoding( $p[ 'name' ] );
 			}
 

@@ -82,6 +82,7 @@ Changelog:
 	- Rule system: Optimize initial checks
 	- Rule system: Push errors to MantisBT log (previously only happened when ERP debug mode was on)
 	- Rule system: Improve wildcard matching
+	- Add support for RFC 2231 filename charsets (matejbrodziansky)
 
 Nov 2026 - EmailReporting-0.15.0
 	- Rule system: Add action for update project
