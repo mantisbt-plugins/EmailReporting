@@ -645,41 +645,21 @@ class ERP_Mail_Parser
 
 	private function setFrom( $from )
 	{
-		if ( is_array( $from ) )
-		{
-			$from = array_shift( $from );
-		}
-
 		$this->_from = $this->process_header_encoding( $from );
 	}
 
 	private function setTo( $to )
 	{
-		if ( is_array( $to ) )
-		{
-			$to = array_shift( $to );
-		}
-
 		$this->_to = $this->process_header_encoding( $to );
 	}
 
 	private function setCc( $cc )
 	{
-		if ( is_array( $cc ) )
-		{
-			$cc = array_shift( $cc );
-		}
-
 		$this->_cc = $this->process_header_encoding( $cc );
 	}
 
 	private function setSubject( $subject )
 	{
-		if ( is_array( $subject ) )
-		{
-			$subject = array_shift( $subject );
-		}
-
 		$this->_subject = $this->process_header_encoding( $subject );
 	}
 
@@ -734,11 +714,6 @@ class ERP_Mail_Parser
 	{
 		if ( $this->_priority === NULL )
 		{
-			if ( is_array( $priority ) )
-			{
-				$priority = array_shift( $priority );
-			}
-
 			$this->_priority = $priority;
 		}
 	}
