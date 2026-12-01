@@ -90,7 +90,7 @@ if ( $f_rule_action === 'add' || $f_rule_action === 'copy' )
 {
 	$t_rules[] = $t_rule;
 }
-elseif ( $f_rule_action === 'edit' && $f_select_rule >= 0 )
+elseif ( $f_rule_action === 'edit' && $f_select_rule >= 0 && isset( $t_rules[ $f_select_rule ] ) )
 {
 	$t_rules[ $f_select_rule ] = $t_rule;
 }

@@ -98,7 +98,7 @@ if ( $f_mailbox_action === 'add' || $f_mailbox_action === 'copy' )
 {
 	$t_mailboxes[] = $t_mailbox;
 }
-elseif ( $f_mailbox_action === 'edit' && $f_select_mailbox >= 0 )
+elseif ( $f_mailbox_action === 'edit' && $f_select_mailbox >= 0 && isset( $t_mailboxes[ $f_select_mailbox ] ) )
 {
 	$t_mailboxes[ $f_select_mailbox ] = $t_mailbox;
 }

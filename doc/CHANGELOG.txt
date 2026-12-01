@@ -78,6 +78,7 @@ Changelog:
 	- Show project id when project name conversion fails for IMAP
 	- Add S/MIME signature verification (Experimental and does not affect actual processing)
 	- Improve from field parsing
+	- Add check whether mailbox or rule exists before editing it
 
 Nov 2026 - EmailReporting-0.15.0
 	- Rule system: Add action for update project
