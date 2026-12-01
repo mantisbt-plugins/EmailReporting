@@ -172,8 +172,6 @@ class ERP_Mail_Parser
 				else
 				{
 					echo "\n" . 'Message: Charset not supported: ' . $charset . "\n";
-					// Destroying any invalid bytes that could cause issues
-					$encode = mb_convert_encoding( $encode, 'UTF-8', 'UTF-8' );
 					$t_encode = FALSE;
 				}
 
@@ -191,6 +189,13 @@ class ERP_Mail_Parser
 				// Remove any invisible unicode control format characters
 				// https://www.fileformat.info/info/unicode/category/Cf/index.htm
 				$encode = preg_replace( '/\p{Cf}+/u', '', $encode );
+			}
+
+			// Conversion can fail (e.g. iconv with an unknown charset) leaving the raw bytes, make sure the result is valid
+			if ( !mb_check_encoding( $encode, $this->_encoding ) )
+			{
+				// Destroying any invalid bytes that could cause issues
+				$encode = mb_convert_encoding( $encode, $this->_encoding, $this->_encoding );
 			}
 		}
 
@@ -276,6 +281,39 @@ class ERP_Mail_Parser
 		return( $t_encode );
 	}
 
+	# --------------------
+	# Mail_mimeDecode returns repeated headers as an array, reduce these to a single string
+	# References and In-Reply-To are merged, for all other headers the first occurrence is used
+	private function normalize_headers( &$p_structure )
+	{
+		if ( !is_object( $p_structure ) )
+		{
+			return;
+		}
+
+		if ( isset( $p_structure->headers ) && is_array( $p_structure->headers ) )
+		{
+			foreach ( $p_structure->headers AS $t_name => $t_value )
+			{
+				if ( is_array( $t_value ) )
+				{
+					$p_structure->headers[ $t_name ] = ( ( $t_name === 'references' || $t_name === 'in-reply-to' ) ? implode( ' ', array_map( 'strval', $t_value ) ) : (string) reset( $t_value ) );
+				}
+			}
+		}
+
+		if ( isset( $p_structure->parts ) && is_array( $p_structure->parts ) )
+		{
+			foreach ( $p_structure->parts AS $t_key => $t_part )
+			{
+				if ( is_object( $t_part ) )
+				{
+					$this->normalize_headers( $p_structure->parts[ $t_key ] );
+				}
+			}
+		}
+	}
+
 	# Passed by reference to minimise memory usage when
 	# handling large amounts of mailbox data.
 	private function decode( &$email )
@@ -292,6 +330,7 @@ class ERP_Mail_Parser
 		$params['rfc_822bodies'] = FALSE;
 
 		$structure = $decoder->decode( $params );
+		$this->normalize_headers( $structure );
 
 		$this->show_memory_usage( 'mimeDecode finished' );
 
@@ -426,8 +465,12 @@ class ERP_Mail_Parser
 
 		$this->show_memory_usage( 'Start parse' );
 
+		// decode() empties $this->_content (by reference), so keep a copy when the message may be signed
+		$t_raw_content = ( ( stripos( $this->_content, 'multipart/signed' ) !== FALSE ) ? $this->_content : NULL );
+
 		$structure = $this->decode( $this->_content );
-		$this->_signature = $this->verify_signature( $structure, $this->_content );
+		$this->_signature = $this->verify_signature( $structure, $t_raw_content );
+		unset( $t_raw_content );
 		$this->_content = NULL;
 
 		if ( !is_object( $structure ) )
