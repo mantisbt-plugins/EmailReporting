@@ -152,16 +152,16 @@
         },
         {
             "name": "guzzlehttp/guzzle",
-            "version": "8.6.0",
+            "version": "8.6.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/guzzle.git",
-                "reference": "ba6574fd975ab16f87dc356729a36777c03851e8"
+                "reference": "5ce735a0c60d27cf1ad683d8c644119a228bcad7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/ba6574fd975ab16f87dc356729a36777c03851e8",
-                "reference": "ba6574fd975ab16f87dc356729a36777c03851e8",
+                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/5ce735a0c60d27cf1ad683d8c644119a228bcad7",
+                "reference": "5ce735a0c60d27cf1ad683d8c644119a228bcad7",
                 "shasum": ""
             },
             "require": {
@@ -259,7 +259,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/guzzle/issues",
-                "source": "https://github.com/guzzle/guzzle/tree/8.6.0"
+                "source": "https://github.com/guzzle/guzzle/tree/8.6.1"
             },
             "funding": [
                 {
@@ -275,7 +275,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-22T16:48:13+00:00"
+            "time": "2026-12-01T16:51:01+00:00"
         },
         {
             "name": "guzzlehttp/promises",
@@ -1370,16 +1370,16 @@
         },
         {
             "name": "sl-gundam/mail_mimedecode",
-            "version": "v1.5.6.6",
+            "version": "v1.5.6.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/SL-Gundam/Mail_mimeDecode.git",
-                "reference": "4a1f444bc2e36b4c265cac3b1a5e8cecade1b3bf"
+                "reference": "5fa6eea928bd5ce221857fb4493ec89b22510bcf"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/SL-Gundam/Mail_mimeDecode/zipball/4a1f444bc2e36b4c265cac3b1a5e8cecade1b3bf",
-                "reference": "4a1f444bc2e36b4c265cac3b1a5e8cecade1b3bf",
+                "url": "https://api.github.com/repos/SL-Gundam/Mail_mimeDecode/zipball/5fa6eea928bd5ce221857fb4493ec89b22510bcf",
+                "reference": "5fa6eea928bd5ce221857fb4493ec89b22510bcf",
                 "shasum": ""
             },
             "require": {
@@ -1427,7 +1427,7 @@
                 "issues": "https://github.com/sl-gundam/Mail_mimeDecode/issues",
                 "source": "https://github.com/pear/Mail_mimeDecode"
             },
-            "time": "2026-08-18T04:06:21+00:00"
+            "time": "2026-12-01T18:47:38+00:00"
         },
         {
             "name": "sl-gundam/markdownify",
@@ -1499,16 +1499,16 @@
         },
         {
             "name": "sl-gundam/net_imap",
-            "version": "1.1.4.4",
+            "version": "1.1.4.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/SL-Gundam/Net_IMAP.git",
-                "reference": "77b671d336582278d83cc8fdde6e531453256fe2"
+                "reference": "76cb719e7b468794c08272fdb9b5f2ee08cd8369"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/SL-Gundam/Net_IMAP/zipball/77b671d336582278d83cc8fdde6e531453256fe2",
-                "reference": "77b671d336582278d83cc8fdde6e531453256fe2",
+                "url": "https://api.github.com/repos/SL-Gundam/Net_IMAP/zipball/76cb719e7b468794c08272fdb9b5f2ee08cd8369",
+                "reference": "76cb719e7b468794c08272fdb9b5f2ee08cd8369",
                 "shasum": ""
             },
             "require": {
@@ -1560,11 +1560,11 @@
                 "issues": "http://pear.php.net/bugs/search.php?cmd=display&package_name[]=Net_IMAP",
                 "source": "https://github.com/pear/Net_IMAP"
             },
-            "time": "2026-09-09T19:14:01+00:00"
+            "time": "2026-12-01T20:31:40+00:00"
         },
         {
             "name": "sl-gundam/net_pop3",
-            "version": "v1.3.9.8",
+            "version": "v1.3.9.9",
             "source": {
                 "type": "git",
                 "url": "https://github.com/SL-Gundam/Net_POP3.git",

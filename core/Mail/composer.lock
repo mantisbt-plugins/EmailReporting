@@ -1542,16 +1542,16 @@
         },
         {
             "name": "horde/support",
-            "version": "v3.0.1",
+            "version": "v3.0.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/horde/Support.git",
-                "reference": "0e83ecec403ad08af500e7e2bd22389e47cff766"
+                "reference": "4d332ede531289b89658b5f23bdb947b12991954"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/horde/Support/zipball/0e83ecec403ad08af500e7e2bd22389e47cff766",
-                "reference": "0e83ecec403ad08af500e7e2bd22389e47cff766",
+                "url": "https://api.github.com/repos/horde/Support/zipball/4d332ede531289b89658b5f23bdb947b12991954",
+                "reference": "4d332ede531289b89658b5f23bdb947b12991954",
                 "shasum": ""
             },
             "require": {
@@ -1561,11 +1561,6 @@
                 "php": "^8.1"
             },
             "type": "library",
-            "extra": {
-                "branch-alias": {
-                    "dev-FRAMEWORK_6_0": "3.x-dev"
-                }
-            },
             "autoload": {
                 "psr-0": {
                     "Horde_Support": "lib/"
@@ -1603,9 +1598,9 @@
             ],
             "support": {
                 "issues": "https://github.com/horde/Support/issues",
-                "source": "https://github.com/horde/Support/tree/v3.0.1"
+                "source": "https://github.com/horde/Support/tree/v3.0.2"
             },
-            "time": "2026-10-20T00:00:00+00:00"
+            "time": "2026-11-30T00:00:00+00:00"
         },
         {
             "name": "horde/text_filter",
