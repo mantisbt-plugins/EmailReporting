@@ -1722,24 +1722,40 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 	# Return the emailaddress from the mail's 'From' field
 	private function parse_from_field( $p_from_address )
 	{
-		if ( preg_match( '/^(?:(?P<name>.*?)<|)(?P<email>' . $this->_email_regex_simple . ')(?:>|)/u', trim( (string) $p_from_address ), $match ) )
+		$t_from = trim( (string) $p_from_address );
+
+		// "Name <addr>": greedy name, so the LAST <addr> at the end of the string is the sender
+		if ( preg_match( '/^(?P<name>.*)<(?P<email>' . $this->_email_regex_simple . ')>$/u', $t_from, $match ) )
 		{
-			$v_from_address = array(
-				'name'  => trim( (string) $match[ 'name' ], '"\' ' ),
-				'email' => trim( (string) $match[ 'email' ] ),
-				'From'  => $p_from_address,
-			);
+			$t_name = trim( (string) $match[ 'name' ], '"\' ' );
+
+			// A display name that contains an address is only there to mislead
+			if ( preg_match( '/' . $this->_email_regex_simple . '/u', $t_name ) )
+			{
+				$t_name = '';
+			}
+
+			$t_email = trim( (string) $match[ 'email' ] );
+		}
+		// Bare address
+		elseif ( preg_match( '/^(?P<email>' . $this->_email_regex_simple . ')$/u', $t_from, $match ) )
+		{
+			$t_name = '';
+			$t_email = trim( (string) $match[ 'email' ] );
 		}
 		else
 		{
 			$t_email_addresses = $this->get_emailaddr_from_string( $p_from_address );
 
-			$v_from_address = array(
-				'name'  => '',
-				'email' => ( ( count( $t_email_addresses ) === 1 ) ? $t_email_addresses[ 0 ] : $p_from_address ),
-				'From'  => $p_from_address,
-			);
+			$t_name = '';
+			$t_email = ( ( count( $t_email_addresses ) === 1 ) ? $t_email_addresses[ 0 ] : $p_from_address );
 		}
+
+		$v_from_address = array(
+			'name'  => trim( (string) $t_name ),
+			'email' => trim( (string) $t_email ),
+			'From'  => $p_from_address,
+		);
 
 		return( $v_from_address );
 	}
