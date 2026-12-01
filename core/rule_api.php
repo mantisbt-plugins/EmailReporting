@@ -886,7 +886,7 @@ class ERP_rule_api extends ERP_ErrorHandling
 
 			if ( preg_last_error() !== PREG_NO_ERROR )
 			{
-				$this->setError( preg_last_error_msg() );
+				$this->setError( 'preg_match error "' . $p_needle . '":' . preg_last_error_msg() );
 			}
 		}
 
