@@ -764,19 +764,22 @@ class EmailReportingPlugin extends MantisPlugin
 	{
 		if ( php_sapi_name() !== 'cli' && !isset( $GLOBALS[ 't_dir_emailreporting_adjust' ] ) )
 		{
-			$t_current_user = auth_get_current_user_id();
-			if ( $t_current_user !== NO_USER && access_has_global_level( config_get( 'manage_plugin_threshold' ) ) )
+			if ( auth_is_user_authenticated() )
 			{
-				$t_path                     = config_get_global( 'path' );
-				$t_mail_mantisbt_url_fix    = plugin_config_get( 'mail_mantisbt_url_fix', '' );
-				$t_absolute_path            = realpath( config_get_global( 'absolute_path' ) );
-				$t_dir_script_filename      = realpath( str_replace( array( '\\', '/'), DIRECTORY_SEPARATOR, dirname( $_SERVER['SCRIPT_FILENAME'] ) . DIRECTORY_SEPARATOR ) );
-
-				if ( strncasecmp( $t_path, 'http', 4 ) === 0 &&
-					$t_path !== $t_mail_mantisbt_url_fix &&
-					$t_absolute_path === $t_dir_script_filename )
+				$t_current_user = auth_get_current_user_id();
+				if ( $t_current_user !== NO_USER && access_has_global_level( config_get( 'manage_plugin_threshold' ) ) )
 				{
-					plugin_config_set( 'mail_mantisbt_url_fix', $t_path );
+					$t_path                     = config_get_global( 'path' );
+					$t_mail_mantisbt_url_fix    = plugin_config_get( 'mail_mantisbt_url_fix', '' );
+					$t_absolute_path            = realpath( config_get_global( 'absolute_path' ) );
+					$t_dir_script_filename      = realpath( str_replace( array( '\\', '/'), DIRECTORY_SEPARATOR, dirname( $_SERVER['SCRIPT_FILENAME'] ) . DIRECTORY_SEPARATOR ) );
+
+					if ( strncasecmp( $t_path, 'http', 4 ) === 0 &&
+						$t_path !== $t_mail_mantisbt_url_fix &&
+						$t_absolute_path === $t_dir_script_filename )
+					{
+						plugin_config_set( 'mail_mantisbt_url_fix', $t_path );
+					}
 				}
 			}
 		}
