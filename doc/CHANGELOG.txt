@@ -1,4 +1,6 @@
 Changelog:
+??? - EmailReporting-0.16.0
+
 Dec 2026 - EmailReporting-0.15.1
 	- Fix password encryption fallback
 	- Rule system: Fix duedate check current value vs new value
