@@ -852,49 +852,50 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 
 		$this->save_message_to_file( 'parsed_msg', $t_email );
 
-		// Only continue if we have a valid Reporter to work with
-		if ( $t_email[ 'Reporter_id' ] !== FALSE )
+		// Ignore the email if it is an auto-reply
+		if ( $this->_mail_ignore_auto_replies && $t_email[ 'Is-Auto-Reply' ] )
 		{
-			// We don't need to validate the email address if it is an existing user (existing user also needs to be set as the reporter of the issue)
-			if ( $t_email[ 'Reporter_id' ] !== $this->_mail_reporter_id || $this->validate_email_address( $t_email[ 'From_parsed' ][ 'email' ] ) )
-			{
-				// Ignore the email if it is an auto-reply
-				if ( $this->_mail_ignore_auto_replies && $t_email[ 'Is-Auto-Reply' ] )
-				{
-					$this->custom_error( 'Email is marked as an auto-reply and has been ignored.' );
-				}
-				// Ignore the email if it is a calendar message (invitation, answer to one, cancellation)
-				elseif ( $this->_mail_ignore_calendar && $t_email[ 'Is-Calendar' ] )
-				{
-					$this->custom_error( 'Email is a calendar message (text/calendar) and has been ignored.' );
-				}
-				else
-				{
-					// To be used by the rule system
-					$this->_from_emailaddress = array( $this->_mailbox_id => $t_email[ 'From_parsed' ][ 'email' ] );
-					$this->_to_emailaddress = array( $this->_mailbox_id => $t_email[ 'To' ] );
-
-					try
-					{
-						$this->add_bug( $t_email, $p_overwrite_project_id );
-					}
-					finally
-					{
-						ERP_set_temporary_overwrite( 'project_override', NULL );
-
-						$this->_from_emailaddress = NULL;
-						$this->_to_emailaddress = NULL;
-					}
-				}
-			}
-			else
-			{
-				$this->custom_error( 'From email address rejected by email_is_valid function based on: ' . $t_email[ 'From_parsed' ][ 'From' ] );
-			}
+			$this->custom_error( 'Email is marked as an auto-reply and has been ignored.' );
+		}
+		// Ignore the email if it is a calendar message (invitation, answer to one, cancellation)
+		elseif ( $this->_mail_ignore_calendar && $t_email[ 'Is-Calendar' ] )
+		{
+			$this->custom_error( 'Email is a calendar message (text/calendar) and has been ignored.' );
 		}
 		else
 		{
-			$this->custom_error( 'No valid reporter could be selected. Email will be ignored: ' . $t_email[ 'From_parsed' ][ 'From' ] );
+			// @TODO@ Look into handling failed events in the add_bug function
+			// We should do this to avoid creating users for emails that are ignored.
+			$t_email[ 'Reporter_id' ] = $this->get_user( $t_email[ 'From_parsed' ] );
+
+			// Only continue if we have a valid Reporter to work with
+			if ( $t_email[ 'Reporter_id' ] === FALSE )
+			{
+				$this->custom_error( 'No valid reporter could be selected. Email will be ignored: ' . $t_email[ 'From_parsed' ][ 'From' ] );
+			}
+			// We don't need to validate the email address if it is an existing user (existing user also needs to be set as the reporter of the issue)
+			elseif ( $t_email[ 'Reporter_id' ] === $this->_mail_reporter_id && !$this->validate_email_address( $t_email[ 'From_parsed' ][ 'email' ] ) )
+			{
+				$this->custom_error( 'From email address rejected by email_is_valid function based on: ' . $t_email[ 'From_parsed' ][ 'From' ] );
+			}
+			else
+			{
+				// To be used by the rule system
+				$this->_from_emailaddress = array( $this->_mailbox_id => $t_email[ 'From_parsed' ][ 'email' ] );
+				$this->_to_emailaddress = array( $this->_mailbox_id => $t_email[ 'To' ] );
+
+				try
+				{
+					$this->add_bug( $t_email, $p_overwrite_project_id );
+				}
+				finally
+				{
+					ERP_set_temporary_overwrite( 'project_override', NULL );
+
+					$this->_from_emailaddress = NULL;
+					$this->_to_emailaddress = NULL;
+				}
+			}
 		}
 
 		$this->show_memory_usage( 'Finished process single email' );
@@ -935,8 +936,8 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 			return( FALSE );
 		}
 
+		$t_email = array();
 		$t_email[ 'From_parsed' ] = $this->parse_from_field( trim( (string) $t_mp->from() ) );
-		$t_email[ 'Reporter_id' ] = $this->get_user( $t_email[ 'From_parsed' ] );
 
 		$t_email[ 'Subject' ] = trim( (string) $t_mp->subject() );
 
@@ -1246,27 +1247,8 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 				// This function might do stuff that EmailReporting cannot handle. Disabled
 				//helper_call_custom_function( 'issue_create_validate', array( $t_bug_data ) );
 
-				// @TODO@ Disabled for now but possibly needed for other future features
 				# Validate the custom fields before adding the bug.
 				$t_related_custom_field_ids = custom_field_get_linked_ids( $t_bug_data->project_id );
-/*
-				foreach( $t_related_custom_field_ids AS $t_id ) {
-					$t_def = custom_field_get_definition( $t_id );
-
-					# Produce an error if the field is required but wasn't posted
-					if( !gpc_isset_custom_field( $t_id, $t_def['type'] )
-					   && $t_def['require_report']
-					) {
-						error_parameters( lang_get_defaulted( custom_field_get_field( $t_id, 'name' ) ) );
-						trigger_error( ERROR_EMPTY_FIELD, ERROR );
-					}
-
-					if( !custom_field_validate( $t_id, gpc_get_custom_field( 'custom_field_' . $t_id, $t_def['type'], NULL ) ) ) {
-						error_parameters( lang_get_defaulted( custom_field_get_field( $t_id, 'name' ) ) );
-						trigger_error( ERROR_CUSTOM_FIELD_INVALID_VALUE, ERROR );
-					}
-				}
-*/
 
 				# Allow plugins to pre-process bug data
 				$t_bug_data = event_signal( 'EVENT_REPORT_BUG_DATA', $t_bug_data );
@@ -1276,10 +1258,7 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 				$t_bug_id = $t_bug_data->create();
 				$t_bug_data->process_mentions();
 
-				// @TODO@ Enabled for processing default values. Needs more work for other features
-				// - Handling of non default values not working
-				// - Error handling not working
-				# Handle custom field submission
+				# Set the custom field default values. Other values can be set with the rule system
 				foreach ( $t_related_custom_field_ids AS $t_id )
 				{
 					# Do not set custom field value if user has no write access
@@ -1293,10 +1272,7 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 					$t_value = $t_default_value; //gpc_get_custom_field( 'custom_field_' . $t_id, $t_def['type'], $t_default_value );
 					if ( !custom_field_set_value( $t_id, $t_bug_id, $t_value, /* log insert */ FALSE ) )
 					{
-/*
-						error_parameters( lang_get_defaulted( custom_field_get_field( $t_id, 'name' ) ) );
-						trigger_error( ERROR_CUSTOM_FIELD_INVALID_VALUE, ERROR );
-*/
+						$this->custom_error( 'Failed setting custom field default value. Field ID: ' . $t_id . ' - Issue ID: #' . $t_bug_id . "\n" );
 					}
 				}
 
