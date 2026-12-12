@@ -48,7 +48,7 @@ if ( count( array_diff( (array) $t_job_users, (array) $t_username ) ) > 0 && $t_
 ?>
 <p><i class="fa fa-warning"></i> 
 <?php
-	echo plugin_lang_get( 'job_users' ) . $t_username;
+	echo plugin_lang_get( 'job_users' ) . string_attribute( $t_username );
 ?>
 </p>
 <?php

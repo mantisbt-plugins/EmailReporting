@@ -1122,7 +1122,7 @@ function ERP_custom_function_print_global_category_option_list( $p_sel_value )
 		{
 			$t_error = lang_get( 'MANTIS_ERROR' );
 			echo '<option value="' . string_attribute( $t_sel_value ) . '" selected class="red negative">';
-			echo string_attribute( $t_error[ ERROR_CATEGORY_NOT_FOUND ] ), ': ' . $t_sel_value . '</option>', PHP_EOL;
+			echo string_attribute( $t_error[ ERROR_CATEGORY_NOT_FOUND ] ), ': ' . string_attribute( $t_sel_value ) . '</option>', PHP_EOL;
 		}
 	}
 
@@ -1184,7 +1184,7 @@ function ERP_custom_function_print_handler_option_list( $p_sel_value )
 
 			if ( !$t_user_exists || empty( $t_user_get_accessible_projects ) )
 			{
-				echo '<option value="' . string_attribute( $t_single_user_id ) . '" selected class="red negative">' . plugin_lang_get( 'missing_user', 'EmailReporting' ) . ': ' . $t_single_user_id . '</option>';
+				echo '<option value="' . string_attribute( $t_single_user_id ) . '" selected class="red negative">' . plugin_lang_get( 'missing_user', 'EmailReporting' ) . ': ' . string_attribute( $t_single_user_id ) . '</option>';
 			}
 		}
 	}
@@ -1211,7 +1211,7 @@ function ERP_custom_function_print_monitor_option_list( $p_sel_value )
 
 			if ( !$t_user_exists || empty( $t_user_get_accessible_projects ) )
 			{
-				echo '<option value="' . string_attribute( $t_single_user_id ) . '" selected class="red negative">' . plugin_lang_get( 'missing_user', 'EmailReporting' ) . ': ' . $t_single_user_id . '</option>';
+				echo '<option value="' . string_attribute( $t_single_user_id ) . '" selected class="red negative">' . plugin_lang_get( 'missing_user', 'EmailReporting' ) . ': ' . string_attribute( $t_single_user_id ) . '</option>';
 			}
 		}
 	}
@@ -1303,7 +1303,7 @@ function ERP_custom_function_print_reporter_option_list( $p_sel_value )
 
 			if ( !$t_user_exists || empty( $t_user_get_accessible_projects ) )
 			{
-				echo '<option value="' . string_attribute( $t_single_user_id ) . '" selected class="red negative">' . plugin_lang_get( 'missing_user', 'EmailReporting' ) . ': ' . $t_single_user_id . '</option>';
+				echo '<option value="' . string_attribute( $t_single_user_id ) . '" selected class="red negative">' . plugin_lang_get( 'missing_user', 'EmailReporting' ) . ': ' . string_attribute( $t_single_user_id ) . '</option>';
 			}
 		}
 	}
