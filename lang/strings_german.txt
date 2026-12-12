@@ -204,6 +204,7 @@ $s_plugin_EmailReporting_no_attachments = 'Keine Anhänge';
 $s_plugin_EmailReporting_cond_issuenote_attachment_filename = 'Dateiname des Ticket-/Notizanhangs';
 
 $s_plugin_EmailReporting_act_issue_project = 'Projekt aktualisieren';
+$s_plugin_EmailReporting_use_user_def_project = 'Standardprojekt des Benutzers';
 $s_plugin_EmailReporting_act_issue_category = 'Kategorie aktualisieren';
 $s_plugin_EmailReporting_act_issue_severity = 'Schweregrad aktualisieren';
 $s_plugin_EmailReporting_act_issue_status = 'Status aktualisieren';

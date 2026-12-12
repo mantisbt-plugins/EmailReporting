@@ -1,5 +1,6 @@
 Changelog:
 ??? - EmailReporting-0.16.0
+	- Rule system: Add option to apply user default project for update project action
 
 Dec 2026 - EmailReporting-0.15.1
 	- Fix password encryption fallback

@@ -447,17 +447,31 @@ class ERP_rule_api extends ERP_ErrorHandling
 		// This should always be the first action since some things are project specific
 		if ( isset( $p_actions[ 'act_issue_project' ] ) )
 		{
-			if ( (int) bug_get_field( $this->p_bug_id, 'project_id' ) !== $p_actions[ 'act_issue_project' ] )
-			{
-				if ( project_exists( $p_actions[ 'act_issue_project' ] ) && project_enabled( $p_actions[ 'act_issue_project' ] ) )
-				{
-					bug_move( $this->p_bug_id, $p_actions[ 'act_issue_project' ] );
+			$t_act_issue_project = $p_actions[ 'act_issue_project' ];
 
-					ERP_set_temporary_overwrite( 'project_override', $p_actions[ 'act_issue_project' ] );
+			if ( $p_actions[ 'act_issue_project' ] === ERP_USE_USER_DEF_PROJECT )
+			{
+				$t_reporter_id = ( ( $this->p_event === 'EVENT_BUGNOTE_ADD' ) ? bugnote_get_field( $this->p_bugnote_id, 'reporter_id' ) : bug_get_field( $this->p_bug_id, 'reporter_id' ) );
+
+				// Determine project from User Pref
+				if ( user_pref_exists( $t_reporter_id ) )
+				{
+					$t_pref = user_pref_get( $t_reporter_id );
+					$t_act_issue_project = $t_pref->Get( 'default_project' );
+				}
+			}
+
+			if ( $t_act_issue_project > 0 && (int) bug_get_field( $this->p_bug_id, 'project_id' ) !== $t_act_issue_project )
+			{
+				if ( project_exists( $t_act_issue_project ) && project_enabled( $t_act_issue_project ) )
+				{
+					bug_move( $this->p_bug_id, $t_act_issue_project );
+
+					ERP_set_temporary_overwrite( 'project_override', $t_act_issue_project );
 				}
 				else
 				{
-					$this->setError( 'Project missing or disabled: ' . $p_actions[ 'act_issue_project' ] );
+					$this->setError( 'Project missing or disabled: ' . $t_act_issue_project );
 				}
 			}
 		}

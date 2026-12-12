@@ -1229,7 +1229,7 @@ function ERP_custom_function_print_priority_option_list( $p_sel_value )
 # --------------------
 # output an option list with all the projects in the MantisBT system
 # Based on MantisBT 2.28.4 function: print_project_option_list
-function ERP_custom_function_print_projects_option_list( $p_sel_value )
+function ERP_custom_function_print_projects_option_list( $p_sel_value, $p_additional_value )
 {
 	$t_sel_values = (array) $p_sel_value;
 
@@ -1254,6 +1254,13 @@ function ERP_custom_function_print_projects_option_list( $p_sel_value )
 			echo '<option value="' . $t_sel_value . '" selected class="red negative">';
 			echo string_attribute( sprintf( $t_error[ ERROR_PROJECT_NOT_FOUND ], $t_sel_value ) ), '</option>', PHP_EOL;
 		}
+	}
+
+	if ( $p_additional_value === TRUE )
+	{
+?>
+		<option value="<?php echo ERP_USE_USER_DEF_PROJECT ?>" <?php check_selected( $t_sel_values, ERP_USE_USER_DEF_PROJECT ) ?>>[<?php echo plugin_lang_get( 'use_user_def_project' ) ?>]</option>
+<?php
 	}
 
 	foreach ( $t_projects_sorted AS $t_key => $t_project_name )

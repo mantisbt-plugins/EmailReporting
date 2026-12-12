@@ -286,6 +286,8 @@ class EmailReportingPlugin extends MantisPlugin
 	{
 		define( 'ERP_PROVIDER_MICROSOFT', 'Microsoft' );
 		define( 'ERP_PROVIDER_GOOGLE', 'Google' );
+
+		define( 'ERP_USE_USER_DEF_PROJECT', -1 );
 	}
 
 	function events()

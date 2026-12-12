@@ -201,6 +201,7 @@ $s_plugin_EmailReporting_no_attachments = 'Sin archivos adjuntos';
 $s_plugin_EmailReporting_cond_issuenote_attachment_filename = 'Nombre del archivo adjunto de la incidencia/nota';
 
 $s_plugin_EmailReporting_act_issue_project = 'Actualizar proyecto';
+$s_plugin_EmailReporting_use_user_def_project = 'Proyecto predeterminado del usuario';
 $s_plugin_EmailReporting_act_issue_category = 'Actualizar categoría';
 $s_plugin_EmailReporting_act_issue_severity = 'Actualizar severidad';
 $s_plugin_EmailReporting_act_issue_status = 'Actualizar estado';
