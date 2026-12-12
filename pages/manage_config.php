@@ -18,8 +18,8 @@ ERP_print_documentation_link( 'setting_up_a_scheduled_cron_job_for_emailreportin
 ?>
 </p>
 <ol>
-	<li><a href="<?php echo $t_link1 ?>"><?php echo $t_link1 ?></a></li>
-	<li><a href="<?php echo $t_link2 ?>"><?php echo $t_link2 ?></a></li>
+	<li><a href="<?php echo string_attribute( $t_link1 ) ?>"><?php echo string_attribute( $t_link1 ) ?></a></li>
+	<li><a href="<?php echo string_attribute( $t_link2 ) ?>"><?php echo string_attribute( $t_link2 ) ?></a></li>
 </ol>
 <?php
 ERP_output_note_close();

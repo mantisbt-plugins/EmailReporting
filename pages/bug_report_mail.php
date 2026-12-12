@@ -23,12 +23,12 @@
 	{
 		if ( $t_remote_addr !== $t_mail_secured_ipaddr )
 		{
-			echo 'bug_report_mail.php is not allowed to be invoked from: ' . $t_remote_addr . "\n";
+			echo 'bug_report_mail.php is not allowed to be invoked from: ' . string_attribute( $t_remote_addr ) . "\n";
 			exit( 1 );
 		}
 		else
 		{
-			echo 'bug_report_mail.php invoked from: ' . $t_remote_addr . "\n";
+			echo 'bug_report_mail.php invoked from: ' . string_attribute( $t_remote_addr ) . "\n";
 		}
 	}
 

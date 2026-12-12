@@ -927,7 +927,7 @@ function ERP_custom_function_print_auth_method_option_list( $p_sel_value )
 
 	if ( $t_result !== TRUE )
 	{
-		echo '<option>' . $t_result . '</option>';
+		echo '<option>' . string_attribute( $t_result ) . '</option>';
 		return;
 	}
 
@@ -1121,7 +1121,7 @@ function ERP_custom_function_print_global_category_option_list( $p_sel_value )
 		if ( !category_exists( $t_sel_value ) )
 		{
 			$t_error = lang_get( 'MANTIS_ERROR' );
-			echo '<option value="' . $t_sel_value . '" selected class="red negative">';
+			echo '<option value="' . string_attribute( $t_sel_value ) . '" selected class="red negative">';
 			echo string_attribute( $t_error[ ERROR_CATEGORY_NOT_FOUND ] ), ': ' . $t_sel_value . '</option>', PHP_EOL;
 		}
 	}
@@ -1184,7 +1184,7 @@ function ERP_custom_function_print_handler_option_list( $p_sel_value )
 
 			if ( !$t_user_exists || empty( $t_user_get_accessible_projects ) )
 			{
-				echo '<option value="' . $t_single_user_id . '" selected class="red negative">' . plugin_lang_get( 'missing_user', 'EmailReporting' ) . ': ' . $t_single_user_id . '</option>';
+				echo '<option value="' . string_attribute( $t_single_user_id ) . '" selected class="red negative">' . plugin_lang_get( 'missing_user', 'EmailReporting' ) . ': ' . $t_single_user_id . '</option>';
 			}
 		}
 	}
@@ -1211,7 +1211,7 @@ function ERP_custom_function_print_monitor_option_list( $p_sel_value )
 
 			if ( !$t_user_exists || empty( $t_user_get_accessible_projects ) )
 			{
-				echo '<option value="' . $t_single_user_id . '" selected class="red negative">' . plugin_lang_get( 'missing_user', 'EmailReporting' ) . ': ' . $t_single_user_id . '</option>';
+				echo '<option value="' . string_attribute( $t_single_user_id ) . '" selected class="red negative">' . plugin_lang_get( 'missing_user', 'EmailReporting' ) . ': ' . $t_single_user_id . '</option>';
 			}
 		}
 	}
@@ -1248,10 +1248,15 @@ function ERP_custom_function_print_projects_option_list( $p_sel_value, $p_additi
 
 	foreach ( $t_sel_values AS $t_sel_value )
 	{
+		if ( $p_additional_value === TRUE && $t_sel_value === ERP_USE_USER_DEF_PROJECT )
+		{
+			continue;
+		}
+
 		if ( !project_exists( $t_sel_value ) )
 		{
 			$t_error = lang_get( 'MANTIS_ERROR' );
-			echo '<option value="' . $t_sel_value . '" selected class="red negative">';
+			echo '<option value="' . string_attribute( $t_sel_value ) . '" selected class="red negative">';
 			echo string_attribute( sprintf( $t_error[ ERROR_PROJECT_NOT_FOUND ], $t_sel_value ) ), '</option>', PHP_EOL;
 		}
 	}
@@ -1259,7 +1264,7 @@ function ERP_custom_function_print_projects_option_list( $p_sel_value, $p_additi
 	if ( $p_additional_value === TRUE )
 	{
 ?>
-		<option value="<?php echo ERP_USE_USER_DEF_PROJECT ?>" <?php check_selected( $t_sel_values, ERP_USE_USER_DEF_PROJECT ) ?>>[<?php echo plugin_lang_get( 'use_user_def_project' ) ?>]</option>
+		<option value="<?php echo ERP_USE_USER_DEF_PROJECT ?>" <?php check_selected( $t_sel_values, ERP_USE_USER_DEF_PROJECT ) ?>>[<?php echo string_attribute( plugin_lang_get( 'use_user_def_project' ) ) ?>]</option>
 <?php
 	}
 
@@ -1298,7 +1303,7 @@ function ERP_custom_function_print_reporter_option_list( $p_sel_value )
 
 			if ( !$t_user_exists || empty( $t_user_get_accessible_projects ) )
 			{
-				echo '<option value="' . $t_single_user_id . '" selected class="red negative">' . plugin_lang_get( 'missing_user', 'EmailReporting' ) . ': ' . $t_single_user_id . '</option>';
+				echo '<option value="' . string_attribute( $t_single_user_id ) . '" selected class="red negative">' . plugin_lang_get( 'missing_user', 'EmailReporting' ) . ': ' . $t_single_user_id . '</option>';
 			}
 		}
 	}
@@ -1343,7 +1348,7 @@ function ERP_custom_function_print_tag_option_list( $p_sel_value )
 		if ( !tag_exists( $t_sel_value ) )
 		{
 			$t_error = lang_get( 'MANTIS_ERROR' );
-			echo '<option value="' . $t_sel_value . '" selected class="red negative">';
+			echo '<option value="' . string_attribute( $t_sel_value ) . '" selected class="red negative">';
 			echo string_attribute( sprintf( $t_error[ ERROR_TAG_NOT_FOUND ], $t_sel_value ) ), '</option>', PHP_EOL;
 		}
 	}
