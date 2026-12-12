@@ -27,6 +27,7 @@ $f_gpc = array(
 	'mail_engine'                      => gpc_get_string( 'mail_engine' ),
 	'mail_fallback_mail_reporter'      => gpc_get_int( 'mail_fallback_mail_reporter' ),
 	'mail_ignore_auto_replies'         => gpc_get_int( 'mail_ignore_auto_replies' ),
+	'mail_ignore_calendar'             => gpc_get_int( 'mail_ignore_calendar' ),
 	'mail_max_email_body'              => gpc_get_int( 'mail_max_email_body' ),
 	'mail_max_email_body_text'         => gpc_get_string( 'mail_max_email_body_text' ),
 	'mail_max_email_body_add_attach'   => gpc_get_int( 'mail_max_email_body_add_attach' ),

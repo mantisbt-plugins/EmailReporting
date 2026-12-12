@@ -66,6 +66,7 @@ $s_plugin_EmailReporting_mail_email_receive_own = 'Sollen Benutzer Emails für i
 $s_plugin_EmailReporting_mail_engine = 'Welches E-Mail-System sollte EmailReporting verwenden?';
 $s_plugin_EmailReporting_mail_fallback_mail_reporter = 'Verwende den Standard Reporter als Backup';
 $s_plugin_EmailReporting_mail_ignore_auto_replies = 'Ignorieren Sie automatische Antwort-E-Mails';
+$s_plugin_EmailReporting_mail_ignore_calendar = 'Kalender-E-Mails ignorieren (Einladungen und die Zu-/Absagen darauf)';
 $s_plugin_EmailReporting_mail_max_email_body = 'Maximale Größe der Beschreibung oder der Notiz, die zum Eintrag hinzugefügt wird';
 $s_plugin_EmailReporting_mail_max_email_body_text = 'Den folgenden Text verwenden, falls die Beschreibung oder die Notiz abgeschnitten wurde';
 $s_plugin_EmailReporting_mail_max_email_body_add_attach = 'Die komplette Beschreibung oder Notiz als Anhang hinzufügen, falls abgeschnitten wurde';

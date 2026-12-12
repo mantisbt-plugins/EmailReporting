@@ -66,6 +66,7 @@ $s_plugin_EmailReporting_mail_email_receive_own = 'Permitir a los usuarios recib
 $s_plugin_EmailReporting_mail_engine = '¿Qué motor de correo debería usar EmailReporting?';
 $s_plugin_EmailReporting_mail_fallback_mail_reporter = 'Habilitar usuario predeterminado';
 $s_plugin_EmailReporting_mail_ignore_auto_replies = 'Ignorar correos electrónicos de respuesta automática';
+$s_plugin_EmailReporting_mail_ignore_calendar = 'Ignorar correos de calendario (invitaciones y sus respuestas de aceptación / rechazo)';
 $s_plugin_EmailReporting_mail_max_email_body = 'Tamaño maximo permito de un correo para agregar una nota o descripción a la solicitud';
 $s_plugin_EmailReporting_mail_max_email_body_text = 'Usar este texto si la descripción o nota fue eliminada o truncada';
 $s_plugin_EmailReporting_mail_max_email_body_add_attach = 'Agregar la descripción completa o nota como adjunto en caso que este sea truncado';

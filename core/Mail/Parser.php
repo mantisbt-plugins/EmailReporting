@@ -29,6 +29,7 @@ class ERP_Mail_Parser
 	private $_parts = array();
 	private $_ctype = array();
 	private $_is_auto_reply = FALSE;
+	private $_is_calendar = FALSE;
 	private $_signature = array( 'status' => 'none', 'signers' => array() );
 
 	private $_mb_list_encodings = array();
@@ -552,6 +553,11 @@ class ERP_Mail_Parser
 		return( $this->_is_auto_reply );
 	}
 
+	public function is_calendar()
+	{
+		return( $this->_is_calendar );
+	}
+
 	public function signature()
 	{
 		return( $this->_signature );
@@ -646,6 +652,55 @@ class ERP_Mail_Parser
 		{
 			$this->setAutoReply( TRUE );
 		}
+
+		if ( $this->has_calendar_part( $structure ) )
+		{
+			$this->setIsCalendar( TRUE );
+		}
+	}
+
+	/**
+	 * Based on work from @janpekar for imatic/EmailReporting fork
+	 *
+	 * Looks for a text/calendar part that the sending client meant as a calendar
+	 * message: one that carries a "method" parameter (text/calendar; method=REPLY),
+	 * or an unnamed part that is not an attachment (the inline part clients render
+	 * as the invitation).
+	 *
+	 * An .ics file somebody attached by hand to an ordinary email is a named file or
+	 * an attachment, so that email is still processed, unless the part carries a
+	 * "method" parameter. Forwarded emails (message/rfc822) are not searched: a
+	 * forward is something a person did on purpose.
+	 */
+	private function has_calendar_part( $p_part )
+	{
+		$t_primary = ( ( isset( $p_part->ctype_primary ) ) ? strtolower( (string) $p_part->ctype_primary ) : '' );
+		$t_secondary = ( ( isset( $p_part->ctype_secondary ) ) ? strtolower( (string) $p_part->ctype_secondary ) : '' );
+
+		if ( $this->_is_calendar === TRUE )
+		{
+			return( TRUE );
+		}
+
+		if ( 'message' === $t_primary )
+		{
+			return( FALSE );
+		}
+
+		if ( 'text' === $t_primary && 'calendar' === $t_secondary )
+		{
+			if ( isset( $p_part->ctype_parameters[ 'method' ] ) && trim( (string) $p_part->ctype_parameters[ 'method' ] ) !== '' )
+			{
+				return( TRUE );
+			}
+
+			$t_disposition = ( ( isset( $p_part->disposition ) ) ? strtolower( trim( (string) $p_part->disposition ) ) : '' );
+			$t_has_filename = ( isset( $p_part->ctype_parameters[ 'name' ] ) || isset( $p_part->d_parameters[ 'filename' ] ) );
+
+			return( 'attachment' !== $t_disposition && !$t_has_filename );
+		}
+
+		return( FALSE );
 	}
 
 	private function setFrom( $from )
@@ -732,6 +787,16 @@ class ERP_Mail_Parser
 	private function setAutoReply( $isAutoReply )
 	{
 		$this->_is_auto_reply = (bool) $isAutoReply;
+	}
+
+	private function setIsCalendar( $isCalendar )
+	{
+		if ( $this->_is_calendar === TRUE )
+		{
+			return;
+		}
+
+		$this->_is_calendar = (bool) $isCalendar;
 	}
 
 	private function setBody( $body, $ctype_primary, $ctype_secondary, $charset )
@@ -899,12 +964,17 @@ class ERP_Mail_Parser
 			{
 				$this->setParts( $parts[ $i ]->parts, TRUE );
 			}
-			elseif ( 'application' == strtolower( $parts[ $i ]->ctype_primary ) && ( 'ms-tnef' == strtolower( $parts[ $i ]->ctype_secondary ) || 'vnd.ms-tnef' == strtolower( $parts[ $i ]->ctype_secondary ) ) )
+			elseif ( 'application' === strtolower( $parts[ $i ]->ctype_primary ) && ( 'ms-tnef' === strtolower( $parts[ $i ]->ctype_secondary ) || 'vnd.ms-tnef' === strtolower( $parts[ $i ]->ctype_secondary ) ) )
 			{
 				$this->ParseTNEF( $parts[ $i ] );
 			}
 			else
 			{
+				if ( $attachment === FALSE && $this->has_calendar_part( $parts[ $i ] ) )
+				{
+					$this->setIsCalendar( TRUE );
+				}
+
 				$this->addPart( $parts[ $i ] );
 			}
 		}

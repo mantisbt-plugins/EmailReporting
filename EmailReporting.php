@@ -124,6 +124,10 @@ class EmailReportingPlugin extends MantisPlugin
 			# Ignore auto-reply emails
 			'mail_ignore_auto_replies'         => ON,
 
+			# Ignore calendar emails: invitations and the answers calendar clients send to them
+			# (a text/calendar part with a method, or one that is neither an attachment nor a named file)
+			'mail_ignore_calendar'             => OFF,
+
 			# Maximum size of the description/note. Restriction needed for database limitations
 			# Older installations of MantisBT never had there description fields in MYSQL increased from TEXT to MEDIUMTEXT so TEXT is the default max
 			# Max is actually < 2^16 (=65535) but the email table also requires some extra space so thats why 60000 is chosen

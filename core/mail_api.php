@@ -63,6 +63,7 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 	private $_mail_disposable_email_checker;
 	private $_mail_fallback_mail_reporter;
 	private $_mail_ignore_auto_replies;
+	private $_mail_ignore_calendar;
 	private $_mail_max_email_body;
 	private $_mail_max_email_body_text;
 	private $_mail_max_email_body_add_attach;
@@ -119,6 +120,7 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 		$this->_mail_disposable_email_checker        = plugin_config_get( 'mail_disposable_email_checker' );
 		$this->_mail_fallback_mail_reporter          = plugin_config_get( 'mail_fallback_mail_reporter' );
 		$this->_mail_ignore_auto_replies             = plugin_config_get( 'mail_ignore_auto_replies' );
+		$this->_mail_ignore_calendar                 = plugin_config_get( 'mail_ignore_calendar' );
 		$this->_mail_max_email_body                  = plugin_config_get( 'mail_max_email_body' );
 		$this->_mail_max_email_body_text             = plugin_config_get( 'mail_max_email_body_text' );
 		$this->_mail_max_email_body_add_attach       = plugin_config_get( 'mail_max_email_body_add_attach' );
@@ -861,6 +863,11 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 				{
 					$this->custom_error( 'Email is marked as an auto-reply and has been ignored.' );
 				}
+				// Ignore the email if it is a calendar message (invitation, answer to one, cancellation)
+				elseif ( $this->_mail_ignore_calendar && $t_email[ 'Is-Calendar' ] )
+				{
+					$this->custom_error( 'Email is a calendar message (text/calendar) and has been ignored.' );
+				}
 				else
 				{
 					// To be used by the rule system
@@ -941,6 +948,7 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 		$t_email[ 'X-Mantis-Parts' ] = $t_mp->parts();
 
 		$t_email[ 'Is-Auto-Reply' ] = $t_mp->is_auto_reply();
+		$t_email[ 'Is-Calendar' ] = $t_mp->is_calendar();
 
 		if ( $this->_mail_add_complete_email )
 		{
