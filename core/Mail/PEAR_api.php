@@ -159,7 +159,7 @@ class ERP_POP3_Transport extends ERP_Transport
 
 		$t_additionalstring = ( ( $p_encryption !== FALSE && $p_encryption !== 'None' && $this->_ssl_cert_verify ) ? "\n" . 'This could possibly be because SSL certificate verification failed.' : '' );
 
-		if ( PEAR::isError( $t_connectresult ) && empty( $t_connectresult->getMessage() ) )
+		if ( is_object( $p_result ) && PEAR::isError( $t_connectresult ) && empty( $t_connectresult->getMessage() ) )
 		{
 			$t_additionalstring = 'Connection failed.' . "\n" . $t_additionalstring;
 		}
@@ -287,7 +287,7 @@ class ERP_IMAP_Transport extends ERP_Transport
 
 		$t_additionalstring = ( ( $p_encryption !== FALSE && $p_encryption !== 'None' && $this->_ssl_cert_verify === TRUE ) ? "\n" . 'This could possibly be because SSL certificate verification failed.' : '' );
 
-		if ( PEAR::isError( $t_connectresult ) && empty( $t_connectresult->getMessage() ) )
+		if ( is_object( $p_result ) && PEAR::isError( $t_connectresult ) && empty( $t_connectresult->getMessage() ) )
 		{
 			$t_additionalstring = 'Connection failed.' . "\n" . $t_additionalstring;
 		}

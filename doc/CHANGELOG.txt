@@ -1,5 +1,6 @@
 Changelog:
 ??? - EmailReporting-0.16.0
+	- PHP 8.6.x support added
 	- Rule system: Add option to apply user default project for update project action
 	- Add functionality to ignore calendar emails (invitations and the answers to them) (@janpekar)
 	- Only get user once everything has been verified and the user is required. This avoids creating users for emails that are ignored.

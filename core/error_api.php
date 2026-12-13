@@ -50,7 +50,7 @@ abstract class ERP_ErrorHandling
 	# Returns TRUE when an error was detected.
 	protected function isPearError( mixed $p_result, string $p_additionalstring = '' ): bool
 	{
-		if ( PEAR::isError( $p_result ) )
+		if ( is_object( $p_result ) && PEAR::isError( $p_result ) )
 		{
 			$this->setError(
 				( ( !empty( $p_result->getMessage() ) ) ? $p_result->getMessage() : 'Unknown error' ) .

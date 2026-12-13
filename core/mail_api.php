@@ -470,8 +470,12 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 			if ( $t_disconnect === FALSE )
 			{
 				$this->custom_error( $t_mail_api->getError(), TRUE, 'Disconnect from mail server' );
-				return( FALSE );
 			}
+		}
+
+		if ( isset( $t_disconnect ) && $t_disconnect === FALSE )
+		{
+			return( FALSE );
 		}
 
 		return( TRUE );
@@ -690,8 +694,12 @@ class ERP_mailbox_api extends ERP_ErrorHandling
 			if ( $t_disconnect === FALSE )
 			{
 				$this->custom_error( $t_mail_api->getError(), TRUE, 'Disconnect from mail server' );
-				return( FALSE );
 			}
+		}
+
+		if ( isset( $t_disconnect ) && $t_disconnect === FALSE )
+		{
+			return( FALSE );
 		}
 
 		return( TRUE );
