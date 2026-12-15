@@ -16,7 +16,7 @@
         "firebase/php-jwt": "^7.1",
         "google/auth": "^1.53",
         "guzzlehttp/guzzle": "^7.9 || ^8.0",
-        "phpseclib/phpseclib": "^3.0"
+        "phpseclib/phpseclib": "^3.0 || ^4.0"
     },
     "repositories": [
         {

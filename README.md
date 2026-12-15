@@ -15,18 +15,26 @@ Features
 
 Requirements
 ============
-EmailReporting v0.14.0 and later versions:
+EmailReporting v0.16.0 and later versions:
 ------------------------------------------
 
 * MantisBT 2.13.0 or higher
+* PHP 8.1 or higher
+* PHP 8.3 if you use any of the other mail transport engines besides PEAR.
 
-EmailReporting v0.12.0 and later versions:
+EmailReporting v0.14.0 - v0.15.1:
+------------------------------------------
+
+* MantisBT 2.13.0 or higher
+* PHP 8.1 or higher
+
+EmailReporting v0.12.0 - v0.13.0:
 ------------------------------------------
 
 * MantisBT 2.0.0 or higher
 * PHP 8.1 or higher
 
-EmailReporting v0.10.0 and v0.11.0:
+EmailReporting v0.10.0 - v0.11.0:
 -----------------------------------
 
 * MantisBT 1.3.0 until 2.28.4
@@ -42,6 +50,7 @@ Optional:
 * PHP 7.0 is supported from EmailReporting 0.9.2 and higher
 * PHP 7.1 is supported from EmailReporting 0.10.0 and higher
 * PHP 8.0-8.5 is supported from EmailReporting 0.11.0 and higher
+* PHP 8.6 is supported from EmailReporting 0.16.0 and higher
 
 EmailReporting v0.8.4 and earlier versions:
 -------------------------------------------
