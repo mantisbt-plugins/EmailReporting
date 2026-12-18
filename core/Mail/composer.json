@@ -8,7 +8,7 @@
         "webklex/php-imap": "dev-master",
         "zetacomponents/mail": "^1.10",
         "directorytree/imapengine": "^1.25",
-        "zbateson/mail-mime-parser": "^3.0|^4.0"
+        "zbateson/mail-mime-parser": "^3.0 || ^4.0"
     },
     "config": {
         "platform": {
