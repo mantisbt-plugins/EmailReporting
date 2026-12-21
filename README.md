@@ -15,7 +15,7 @@ Features
 
 Requirements
 ============
-EmailReporting v0.16.0 and later versions:
+EmailReporting v0.15.2 and later versions:
 ------------------------------------------
 
 * MantisBT 2.13.0 or higher
