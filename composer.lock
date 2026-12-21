@@ -1232,16 +1232,16 @@
         },
         {
             "name": "sl-gundam/auth_sasl",
-            "version": "v1.2.0.2",
+            "version": "v1.2.0.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/SL-Gundam/Auth_SASL.git",
-                "reference": "579db65bfe76aa392310ba44dabf5f730f2a7c03"
+                "reference": "3145a097a72acc0d36f3d9b1b100cdad50c01b91"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/SL-Gundam/Auth_SASL/zipball/579db65bfe76aa392310ba44dabf5f730f2a7c03",
-                "reference": "579db65bfe76aa392310ba44dabf5f730f2a7c03",
+                "url": "https://api.github.com/repos/SL-Gundam/Auth_SASL/zipball/3145a097a72acc0d36f3d9b1b100cdad50c01b91",
+                "reference": "3145a097a72acc0d36f3d9b1b100cdad50c01b91",
                 "shasum": ""
             },
             "require": {
@@ -1291,7 +1291,7 @@
                 "issues": "http://pear.php.net/bugs/search.php?cmd=display&package_name[]=Auth_SASL",
                 "source": "https://github.com/pear/Auth_SASL"
             },
-            "time": "2026-08-16T21:39:20+00:00"
+            "time": "2026-12-21T20:11:48+00:00"
         },
         {
             "name": "sl-gundam/emailreplyparser",
