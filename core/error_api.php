@@ -44,7 +44,7 @@ abstract class ERP_ErrorHandling
 	}
 
 	# --------------------
-	# Check whether an operation result contains an PEAR error.
+	# Check whether an operation result contains a PEAR error.
 	#
 	# When an error is detected it is stored internally.
 	# Returns TRUE when an error was detected.
