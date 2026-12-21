@@ -1,4 +1,6 @@
 Changelog:
+??? - EmailReporting-0.16.0
+
 Dec 2026 - EmailReporting-0.15.2
 	- PHP 8.6.x support added
 	- Rule system: Add option to apply user default project for update project action
