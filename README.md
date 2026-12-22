@@ -50,7 +50,7 @@ Optional:
 * PHP 7.0 is supported from EmailReporting 0.9.2 and higher
 * PHP 7.1 is supported from EmailReporting 0.10.0 and higher
 * PHP 8.0-8.5 is supported from EmailReporting 0.11.0 and higher
-* PHP 8.6 is supported from EmailReporting 0.16.0 and higher
+* PHP 8.6 is supported from EmailReporting 0.15.2 and higher
 
 EmailReporting v0.8.4 and earlier versions:
 -------------------------------------------
